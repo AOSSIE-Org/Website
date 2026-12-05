@@ -20,11 +20,12 @@ export default function ScrollToTop() {
 
   const scrollToTop = () => {
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (lenis && !reducedMotion) {
-      lenis.scrollTo(0);
+    if (lenis) {
+      // The provider may still have a scroll in progress when the preference changes.
+      lenis.scrollTo(0, { immediate: reducedMotion });
       return;
     }
-    window.scrollTo({ top: 0, behavior: reducedMotion ? "auto" : "smooth" });
+    window.scrollTo({ top: 0, behavior: reducedMotion ? "instant" : "smooth" });
   };
 
   if (!visible) return null;

@@ -54,7 +54,7 @@ describe("ScrollToTop", () => {
 
     fireEvent.click(screen.getByRole("button", { name: messages("en").ScrollToTop.label }));
 
-    expect(mocks.lenisScrollTo).toHaveBeenCalledWith(0);
+    expect(mocks.lenisScrollTo).toHaveBeenCalledWith(0, { immediate: false });
     expect(window.scrollTo).not.toHaveBeenCalled();
   });
 
@@ -65,7 +65,19 @@ describe("ScrollToTop", () => {
 
     fireEvent.click(screen.getByRole("button", { name: messages("en").ScrollToTop.label }));
 
-    expect(window.scrollTo).toHaveBeenCalledWith({ top: 0, behavior: "auto" });
+    expect(window.scrollTo).toHaveBeenCalledWith({ top: 0, behavior: "instant" });
+  });
+
+  it("jumps through Lenis if reduced motion is enabled while it is still active", () => {
+    lenisInstance = { scrollTo: mocks.lenisScrollTo };
+    setScrollY(500);
+    renderWithIntl(<ScrollToTop />);
+    matchingMedia.add("(prefers-reduced-motion: reduce)");
+
+    fireEvent.click(screen.getByRole("button", { name: messages("en").ScrollToTop.label }));
+
+    expect(mocks.lenisScrollTo).toHaveBeenCalledWith(0, { immediate: true });
+    expect(window.scrollTo).not.toHaveBeenCalled();
   });
 
   it("hides again after scrolling back to the top", () => {
