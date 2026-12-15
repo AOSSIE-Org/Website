@@ -2,7 +2,7 @@ import { act, fireEvent, screen } from '@testing-library/react';
 import Lenis from 'lenis';
 import { LenisContext } from 'lenis/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import ScrollToTop, { easeInOutCubic, SCROLL_THRESHOLD } from '@/components/ScrollToTop';
+import ScrollToTop, { easeInOutCubic, RING_CIRCUMFERENCE, SCROLL_THRESHOLD } from '@/components/ScrollToTop';
 import { LenisProvider } from '@/components/providers/lenis-provider';
 import { matchingMedia } from './test-utils/browser';
 import { messages, renderWithIntl } from './test-utils/render';
@@ -11,8 +11,14 @@ function setScrollY(value: number) {
   Object.defineProperty(window, 'scrollY', { configurable: true, writable: true, value });
 }
 
+function setScrollDimensions(scrollHeight: number, innerHeight: number) {
+  Object.defineProperty(document.documentElement, 'scrollHeight', { configurable: true, value: scrollHeight });
+  Object.defineProperty(window, 'innerHeight', { configurable: true, writable: true, value: innerHeight });
+}
+
 afterEach(() => {
   setScrollY(0);
+  setScrollDimensions(0, 768);
   document.documentElement.scrollTop = 0;
   vi.restoreAllMocks();
 });
@@ -22,6 +28,7 @@ describe('ScrollToTop', () => {
 
   it('stays hidden at or below the scroll threshold and appears centered in the right strip past it', () => {
     setScrollY(0);
+    setScrollDimensions(2000, 1000);
     renderWithIntl(<ScrollToTop />);
     expect(screen.queryByRole('button', { name: en.label })).toBeNull();
 
@@ -33,12 +40,16 @@ describe('ScrollToTop', () => {
     fireEvent.scroll(window);
     expect(screen.queryByRole('button', { name: en.label })).toBeNull();
 
-    setScrollY(SCROLL_THRESHOLD + 1);
+    setScrollY(500);
     fireEvent.scroll(window);
     const button = screen.getByRole('button', { name: en.label });
     expect(button).toBeInTheDocument();
     expect(button).toHaveAttribute('title', en.label);
     expect(button).toHaveClass('bg-nav-bg', 'border-border', 'text-foreground-secondary');
+
+    // Progress ring reflects 500 / (2000 - 1000) = 0.5 scroll progress
+    const ring = button.querySelector('circle')!;
+    expect(Number(ring.style.strokeDashoffset)).toBeCloseTo(RING_CIRCUMFERENCE * 0.5);
 
     // Centered inside the right slanted strip container matching PageWrapper/Home geometry
     const stripWrapper = button.parentElement!;
@@ -58,7 +69,7 @@ describe('ScrollToTop', () => {
     expect(screen.getByRole('button', { name: en.label })).toBeInTheDocument();
   });
 
-  it('smoothly scrolls to top across animation frames when Lenis is unavailable', () => {
+  it('animates the arrow and scrolls smoothly across frames when Lenis is unavailable', () => {
     let now = 1000;
     vi.spyOn(performance, 'now').mockImplementation(() => now);
     const rafQueue = new Map<number, FrameRequestCallback>();
@@ -73,37 +84,50 @@ describe('ScrollToTop', () => {
     });
 
     setScrollY(600);
+    setScrollDimensions(1600, 1000);
     renderWithIntl(<ScrollToTop />);
-    fireEvent.click(screen.getByRole('button', { name: en.label }));
+    const button = screen.getByRole('button', { name: en.label });
+    fireEvent.click(button);
+
+    // Ascent state activates launch animation & pulse ring
+    expect(button).toHaveAttribute('data-scrolling', 'up');
+    expect(button.querySelector('svg[data-animate]')).toHaveAttribute(
+      'data-animate',
+      JSON.stringify({ y: [0, -20, 20, 0] }),
+    );
 
     // Clicking again mid-animation cancels the previous RAF loop cleanly
-    fireEvent.click(screen.getByRole('button', { name: en.label }));
+    fireEvent.click(button);
     expect(cancelSpy).toHaveBeenCalledTimes(1);
 
     // Mid-way frame (~350ms -> progress 0.5)
     now = 1350;
     const midCb = [...rafQueue.values()].at(-1)!;
     rafQueue.clear();
-    midCb(now);
+    act(() => midCb(now));
     expect(window.scrollTo).toHaveBeenCalledWith(0, 300);
 
     // Final frame (>= 700ms -> progress 1)
     now = 1750;
     const endCb = [...rafQueue.values()].at(-1)!;
     rafQueue.clear();
-    endCb(now);
+    act(() => endCb(now));
     expect(window.scrollTo).toHaveBeenLastCalledWith(0, 0);
   });
 
-  it('cancels the fallback scroll animation when the user scrolls with wheel or touch', () => {
+  it('cancels the fallback scroll animation and ascent state when user scrolls with wheel', () => {
     const cancelSpy = vi.spyOn(window, 'cancelAnimationFrame');
     vi.spyOn(window, 'requestAnimationFrame').mockReturnValue(42);
 
     setScrollY(500);
     renderWithIntl(<ScrollToTop />);
-    fireEvent.click(screen.getByRole('button', { name: en.label }));
+    const button = screen.getByRole('button', { name: en.label });
+    fireEvent.click(button);
+    expect(button).toHaveAttribute('data-scrolling', 'up');
+
     fireEvent.wheel(window);
     expect(cancelSpy).toHaveBeenCalledWith(42);
+    expect(button).not.toHaveAttribute('data-scrolling');
   });
 
   it('uses the smooth fallback animation even when prefers-reduced-motion disables LenisProvider', async () => {
@@ -126,13 +150,13 @@ describe('ScrollToTop', () => {
     fireEvent.click(screen.getByRole('button', { name: en.label }));
 
     now = 350;
-    rafQueue.at(-1)!(now);
+    act(() => rafQueue.at(-1)!(now));
     expect(window.scrollTo).toHaveBeenCalledWith(0, 225);
   });
 
   it('ignores fallback scroll when native scroll is already 0', () => {
     const callbacks = new Set<(lenis: Lenis) => void>();
-    const mockLenis = { scroll: 400, prefersReducedMotion: true } as unknown as Lenis;
+    const mockLenis = { scroll: 400, limit: 1000, prefersReducedMotion: true } as unknown as Lenis;
     setScrollY(400);
 
     renderWithIntl(
@@ -152,12 +176,13 @@ describe('ScrollToTop', () => {
     expect(window.scrollTo).not.toHaveBeenCalled();
   });
 
-  it('tracks Lenis scroll updates and scrolls to top with lenis.scrollTo', () => {
+  it('tracks Lenis scroll updates, activates ascent animation, and resets on completion', () => {
     const callbacks = new Set<(lenis: Lenis) => void>();
     const scrollTo = vi.fn();
     const resize = vi.fn();
     const mockLenis = {
       scroll: 0,
+      limit: 1000,
       targetScroll: 0,
       animatedScroll: 0,
       prefersReducedMotion: false,
@@ -190,11 +215,21 @@ describe('ScrollToTop', () => {
     const button = screen.getByRole('button', { name: en.label });
     fireEvent.click(button);
     expect(resize).not.toHaveBeenCalled();
-    expect(scrollTo).toHaveBeenCalledWith(0, {
-      duration: 1.0,
-      easing: easeInOutCubic,
-      force: true,
+    expect(button).toHaveAttribute('data-scrolling', 'up');
+    expect(scrollTo).toHaveBeenCalledWith(
+      0,
+      expect.objectContaining({
+        duration: 1.0,
+        easing: easeInOutCubic,
+        force: true,
+        onComplete: expect.any(Function),
+      }),
+    );
+
+    act(() => {
+      scrollTo.mock.calls[0][1].onComplete();
     });
+    expect(button).not.toHaveAttribute('data-scrolling');
     expect(window.scrollTo).not.toHaveBeenCalled();
   });
 
@@ -204,6 +239,7 @@ describe('ScrollToTop', () => {
     const resize = vi.fn();
     const mockLenis = {
       scroll: 400,
+      limit: 1000,
       targetScroll: 0,
       animatedScroll: 0,
       prefersReducedMotion: false,
@@ -226,11 +262,14 @@ describe('ScrollToTop', () => {
 
     fireEvent.click(screen.getByRole('button', { name: en.label }));
     expect(resize).toHaveBeenCalledTimes(1);
-    expect(scrollTo).toHaveBeenCalledWith(0, {
-      duration: 1.0,
-      easing: easeInOutCubic,
-      force: true,
-    });
+    expect(scrollTo).toHaveBeenCalledWith(
+      0,
+      expect.objectContaining({
+        duration: 1.0,
+        easing: easeInOutCubic,
+        force: true,
+      }),
+    );
   });
 
   it('integrates with LenisProvider when smooth scrolling is active', async () => {
@@ -248,11 +287,14 @@ describe('ScrollToTop', () => {
       fireEvent.scroll(window);
 
       fireEvent.click(screen.getByRole('button', { name: en.label }));
-      expect(scrollToSpy).toHaveBeenCalledWith(0, {
-        duration: 1.0,
-        easing: easeInOutCubic,
-        force: true,
-      });
+      expect(scrollToSpy).toHaveBeenCalledWith(
+        0,
+        expect.objectContaining({
+          duration: 1.0,
+          easing: easeInOutCubic,
+          force: true,
+        }),
+      );
 
       act(() => {
         vi.runOnlyPendingTimers();
