@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import type Lenis from "lenis";
 import { useLenis } from "lenis/react";
@@ -9,18 +9,32 @@ import { useTranslations } from "next-intl";
 /** Vertical scroll distance (px) after which the Scroll to Top button appears. */
 export const SCROLL_THRESHOLD = 350;
 
-/** Smooth scroll duration (ms) for the native RAF fallback when Lenis is inactive. */
+/** Smooth scroll durations (normal vs. reduced motion). */
+const LENIS_SCROLL_DURATION_S = 1.35;
 const FALLBACK_SCROLL_DURATION_MS = 700;
-
-/** Smooth scroll duration (s) when delegating to Lenis. */
-const LENIS_SCROLL_DURATION_S = 1.0;
+const REDUCED_MOTION_DURATION_MS = 200;
 
 /** Radius and circumference of the circular scroll-progress indicator. */
 const RING_RADIUS = 20.5;
 export const RING_CIRCUMFERENCE = 2 * Math.PI * RING_RADIUS;
 
-export function easeInOutCubic(t: number): number {
-  return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+/** Quartic ease-out for a smooth upward glide with soft deceleration at the end. */
+export function easeOutQuart(t: number): number {
+  return 1 - Math.pow(1 - t, 4);
+}
+
+function subscribeReducedMotion(callback: () => void) {
+  const mediaQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+  mediaQuery.addEventListener("change", callback);
+  return () => mediaQuery.removeEventListener("change", callback);
+}
+
+function getReducedMotionSnapshot() {
+  return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+}
+
+function getServerReducedMotionSnapshot() {
+  return false;
 }
 
 /** Subtle floating button centered in the bottom-right gutter strip that smoothly scrolls back to top. */
@@ -28,28 +42,44 @@ export default function ScrollToTop() {
   const t = useTranslations("ScrollToTop");
   const [visible, setVisible] = useState(false);
   const [scrollingUp, setScrollingUp] = useState(false);
+  const scrollingUpRef = useRef(false);
   const rafIdRef = useRef<number | null>(null);
   const progressRingRef = useRef<SVGCircleElement | null>(null);
 
-  const cancelFallbackAnimation = useCallback(() => {
+  const prefersReducedMotion = useSyncExternalStore(
+    subscribeReducedMotion,
+    getReducedMotionSnapshot,
+    getServerReducedMotionSnapshot,
+  );
+
+  const stopScrollingAnimation = useCallback(() => {
     if (rafIdRef.current !== null) {
       cancelAnimationFrame(rafIdRef.current);
       rafIdRef.current = null;
     }
+    scrollingUpRef.current = false;
+    setScrollingUp(false);
   }, []);
 
-  const syncScrollState = useCallback((scrollTop: number, limit?: number) => {
-    setVisible(scrollTop > SCROLL_THRESHOLD);
-    if (scrollTop <= 4) {
-      setScrollingUp(false);
-    }
-
-    if (progressRingRef.current) {
-      const maxScroll = limit ?? document.documentElement.scrollHeight - window.innerHeight;
-      const progress = maxScroll > 0 ? Math.min(Math.max(scrollTop / maxScroll, 0), 1) : 0;
-      progressRingRef.current.style.strokeDashoffset = String(RING_CIRCUMFERENCE * (1 - progress));
-    }
+  const updateProgressRing = useCallback((scrollTop: number, limit?: number) => {
+    // Shrink/fill the circular progress ring in proportion to scroll depth
+    if (!progressRingRef.current) return;
+    const maxScroll = limit ?? document.documentElement.scrollHeight - window.innerHeight;
+    const progress = maxScroll > 0 ? Math.min(Math.max(scrollTop / maxScroll, 0), 1) : 0;
+    progressRingRef.current.style.strokeDashoffset = String(RING_CIRCUMFERENCE * (1 - progress));
   }, []);
+
+  const syncScrollState = useCallback(
+    (scrollTop: number, limit?: number) => {
+      setVisible(scrollTop > SCROLL_THRESHOLD);
+      if (scrollTop <= 4 && scrollingUpRef.current) {
+        scrollingUpRef.current = false;
+        setScrollingUp(false);
+      }
+      updateProgressRing(scrollTop, limit);
+    },
+    [updateProgressRing],
+  );
 
   const handleLenisScroll = useCallback(
     (instance: Lenis) => {
@@ -68,53 +98,67 @@ export default function ScrollToTop() {
     updateFromNative();
     window.addEventListener("scroll", updateFromNative, { passive: true });
     return () => window.removeEventListener("scroll", updateFromNative);
-  }, [syncScrollState, visible]);
+  }, [syncScrollState]);
 
   useEffect(() => {
-    const stopOnUserInput = () => {
-      cancelFallbackAnimation();
-      setScrollingUp(false);
-    };
+    if (!visible) return;
+    const scrollTop = lenis ? lenis.scroll : window.scrollY || document.documentElement.scrollTop;
+    updateProgressRing(scrollTop, lenis?.limit);
+  }, [visible, lenis, updateProgressRing]);
+
+  useEffect(() => {
+    const stopOnUserInput = () => stopScrollingAnimation();
     window.addEventListener("wheel", stopOnUserInput, { passive: true });
     window.addEventListener("touchstart", stopOnUserInput, { passive: true });
     return () => {
       window.removeEventListener("wheel", stopOnUserInput);
       window.removeEventListener("touchstart", stopOnUserInput);
-      cancelFallbackAnimation();
+      stopScrollingAnimation();
     };
-  }, [cancelFallbackAnimation]);
+  }, [stopScrollingAnimation]);
 
   const scrollToTop = () => {
+    // Guard against repeated clicks while the upward scroll animation is already running
+    if (scrollingUpRef.current) return;
+
     const currentScroll = window.scrollY || document.documentElement.scrollTop;
 
+    // 1. Upward scroll motion via Lenis with soft quartic deceleration
     if (lenis && !lenis.prefersReducedMotion) {
       if (currentScroll > 0 && (lenis.targetScroll === 0 || Math.abs(lenis.animatedScroll - currentScroll) > 1)) {
         lenis.resize();
       }
+      scrollingUpRef.current = true;
       setScrollingUp(true);
       lenis.scrollTo(0, {
         duration: LENIS_SCROLL_DURATION_S,
-        easing: easeInOutCubic,
+        easing: easeOutQuart,
         force: true,
-        onComplete: () => setScrollingUp(false),
+        onComplete: () => {
+          scrollingUpRef.current = false;
+          setScrollingUp(false);
+        },
       });
       return;
     }
 
-    cancelFallbackAnimation();
     if (currentScroll <= 0) return;
 
+    // Smooth RAF fallback when Lenis is inactive (e.g. reduced-motion mode uses a shorter duration)
+    scrollingUpRef.current = true;
     setScrollingUp(true);
+    const duration = prefersReducedMotion ? REDUCED_MOTION_DURATION_MS : FALLBACK_SCROLL_DURATION_MS;
     const startTime = performance.now();
     const step = (now: number) => {
-      const progress = Math.min((now - startTime) / FALLBACK_SCROLL_DURATION_MS, 1);
-      const nextTop = Math.round(currentScroll * (1 - easeInOutCubic(progress)));
+      const progress = Math.min((now - startTime) / duration, 1);
+      const nextTop = Math.round(currentScroll * (1 - easeOutQuart(progress)));
       window.scrollTo(0, nextTop);
       syncScrollState(nextTop);
       if (progress < 1) {
         rafIdRef.current = requestAnimationFrame(step);
       } else {
         rafIdRef.current = null;
+        scrollingUpRef.current = false;
         setScrollingUp(false);
       }
     };
@@ -125,6 +169,7 @@ export default function ScrollToTop() {
     <div dir="ltr" className="pointer-events-none fixed inset-x-0 bottom-5 sm:bottom-6 z-40 flex justify-center">
       <div className="flex w-full max-w-[1440px] justify-end">
         <div className="flex w-5 sm:w-12 md:w-16 lg:w-20 shrink-0 justify-end sm:justify-center pr-3 sm:pr-0">
+          {/* 4. Entry/exit: fade and slide up on appear, fade and slide down on disappear */}
           <AnimatePresence>
             {visible && (
               <motion.button
@@ -133,17 +178,18 @@ export default function ScrollToTop() {
                 aria-label={t("label")}
                 title={t("label")}
                 data-scrolling={scrollingUp ? "up" : undefined}
-                initial={{ opacity: 0, y: 12, scale: 0.9 }}
-                animate={{ opacity: 1, y: 0, scale: 1 }}
-                exit={scrollingUp ? { opacity: 0, y: -14, scale: 0.85 } : { opacity: 0, y: 12, scale: 0.9 }}
-                transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
-                className={`pointer-events-auto group relative flex h-10 w-10 sm:h-9 sm:w-9 md:h-10 md:w-10 lg:h-11 lg:w-11 items-center justify-center rounded-full border bg-nav-bg backdrop-blur-md transition-all duration-200 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-heading-highlight/60 cursor-pointer ${
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: 12 }}
+                transition={{ duration: prefersReducedMotion ? 0.1 : 0.24, ease: [0.16, 1, 0.3, 1] }}
+                // 5. Hover and press feedback: subtle lift + theme-matched glow on hover, gentle scale-down on click
+                className={`pointer-events-auto group relative flex h-10 w-10 sm:h-9 sm:w-9 md:h-10 md:w-10 lg:h-11 lg:w-11 items-center justify-center rounded-full border bg-nav-bg backdrop-blur-md transition-[transform,background-color,border-color,box-shadow,color] duration-200 hover:-translate-y-0.5 hover:shadow-[0_6px_18px_-4px_color-mix(in_srgb,var(--heading-highlight)_45%,transparent)] active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-heading-highlight/60 cursor-pointer ${
                   scrollingUp
-                    ? "border-heading-highlight/70 text-foreground shadow-[0_0_20px_-4px_color-mix(in_srgb,var(--heading-highlight)_55%,transparent)]"
+                    ? "border-heading-highlight/70 text-foreground shadow-[0_6px_18px_-4px_color-mix(in_srgb,var(--heading-highlight)_45%,transparent)]"
                     : "border-border text-foreground-secondary shadow-card hover:border-foreground/25 hover:bg-hover hover:text-foreground"
                 }`}
               >
-                {/* Circular scroll-progress arc */}
+                {/* 3. Progress ring: thin circular arc in primary theme color shrinking to empty as page goes up */}
                 <svg
                   viewBox="0 0 44 44"
                   aria-hidden="true"
@@ -156,26 +202,14 @@ export default function ScrollToTop() {
                     r={RING_RADIUS}
                     fill="none"
                     stroke="var(--heading-highlight)"
-                    strokeWidth="2"
+                    strokeWidth="1.75"
                     strokeLinecap="round"
                     strokeDasharray={RING_CIRCUMFERENCE}
                     strokeDashoffset={RING_CIRCUMFERENCE}
-                    className="transition-[stroke-dashoffset] duration-75 ease-out"
                   />
                 </svg>
 
-                {/* Launch pulse ring when clicked */}
-                {scrollingUp && (
-                  <motion.span
-                    aria-hidden="true"
-                    initial={{ scale: 0.9, opacity: 0.75 }}
-                    animate={{ scale: 1.55, opacity: 0 }}
-                    transition={{ duration: 0.6, ease: "easeOut" }}
-                    className="pointer-events-none absolute inset-0 rounded-full border-2 border-heading-highlight"
-                  />
-                )}
-
-                {/* Upward arrow with continuous launch-loop animation while ascending */}
+                {/* 2. Arrow animation: rises upward & fades out, re-enters from below, loops until scroll completes (disabled for reduced motion) */}
                 <span className="relative flex h-5 w-5 items-center justify-center overflow-hidden">
                   <motion.svg
                     width="18"
@@ -187,11 +221,15 @@ export default function ScrollToTop() {
                     strokeLinecap="round"
                     strokeLinejoin="round"
                     aria-hidden="true"
-                    animate={scrollingUp ? { y: [0, -20, 20, 0] } : { y: 0 }}
+                    animate={
+                      scrollingUp && !prefersReducedMotion
+                        ? { y: [0, -18, 18, 0], opacity: [1, 0, 0, 1] }
+                        : { y: 0, opacity: 1 }
+                    }
                     transition={
-                      scrollingUp
-                        ? { duration: 0.65, ease: [0.16, 1, 0.3, 1], repeat: Infinity }
-                        : { duration: 0.2 }
+                      scrollingUp && !prefersReducedMotion
+                        ? { duration: 0.7, times: [0, 0.4, 0.45, 1], ease: "easeInOut", repeat: Infinity }
+                        : { duration: prefersReducedMotion ? 0.1 : 0.2 }
                     }
                     className="transition-transform duration-200 group-hover:-translate-y-0.5"
                   >
