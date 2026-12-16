@@ -195,7 +195,7 @@ export default function ScrollToTop() {
                 exit={{ opacity: 0, y: 12 }}
                 transition={{ duration: prefersReducedMotion ? 0.1 : 0.24, ease: [0.16, 1, 0.3, 1] }}
                 // 5. Hover and press feedback: subtle lift + theme-matched glow on hover, gentle scale-down on click
-                className={`pointer-events-auto group relative flex h-10 w-10 sm:h-9 sm:w-9 md:h-10 md:w-10 lg:h-11 lg:w-11 items-center justify-center rounded-full border bg-nav-bg backdrop-blur-md transition-[transform,background-color,border-color,box-shadow,color] duration-200 hover:-translate-y-0.5 hover:shadow-[0_6px_18px_-4px_color-mix(in_srgb,var(--heading-highlight)_45%,transparent)] active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-heading-highlight/60 cursor-pointer ${
+                className={`pointer-events-auto group relative flex h-10 w-10 sm:h-9 sm:w-9 md:h-10 md:w-10 lg:h-11 lg:w-11 items-center justify-center rounded-full border bg-nav-bg backdrop-blur-md transition-[transform,opacity] duration-200 hover:-translate-y-0.5 hover:shadow-[0_6px_18px_-4px_color-mix(in_srgb,var(--heading-highlight)_45%,transparent)] active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-heading-highlight/60 cursor-pointer ${
                   scrollingUp
                     ? "border-heading-highlight/70 text-foreground shadow-[0_6px_18px_-4px_color-mix(in_srgb,var(--heading-highlight)_45%,transparent)]"
                     : "border-border text-foreground-secondary shadow-card hover:border-foreground/25 hover:bg-hover hover:text-foreground"
