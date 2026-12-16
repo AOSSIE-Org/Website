@@ -52,15 +52,6 @@ export default function ScrollToTop() {
     getServerReducedMotionSnapshot,
   );
 
-  const stopScrollingAnimation = useCallback(() => {
-    if (rafIdRef.current !== null) {
-      cancelAnimationFrame(rafIdRef.current);
-      rafIdRef.current = null;
-    }
-    scrollingUpRef.current = false;
-    setScrollingUp(false);
-  }, []);
-
   const updateProgressRing = useCallback((scrollTop: number, limit?: number) => {
     // Shrink/fill the circular progress ring in proportion to scroll depth
     if (!progressRingRef.current) return;
@@ -89,6 +80,23 @@ export default function ScrollToTop() {
   );
 
   const lenis = useLenis(handleLenisScroll);
+
+  const stopScrollingAnimation = useCallback(() => {
+    if (rafIdRef.current !== null) {
+      cancelAnimationFrame(rafIdRef.current);
+      rafIdRef.current = null;
+    } else if (scrollingUpRef.current && lenis) {
+      if (lenis.isStopped) {
+        lenis.start?.();
+        lenis.stop?.();
+      } else {
+        lenis.stop?.();
+        lenis.start?.();
+      }
+    }
+    scrollingUpRef.current = false;
+    setScrollingUp(false);
+  }, [lenis]);
 
   useEffect(() => {
     const updateFromNative = () => {

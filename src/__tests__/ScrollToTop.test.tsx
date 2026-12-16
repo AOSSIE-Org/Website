@@ -331,6 +331,62 @@ describe('ScrollToTop', () => {
     );
   });
 
+  it('cancels an active Lenis scroll on user input and leaves idle Lenis untouched', () => {
+    const callbacks = new Set<(lenis: Lenis) => void>();
+    const stop = vi.fn();
+    const start = vi.fn();
+    const mockLenis = {
+      scroll: 400,
+      limit: 1000,
+      targetScroll: 400,
+      animatedScroll: 400,
+      prefersReducedMotion: false,
+      isStopped: false,
+      scrollTo: vi.fn(),
+      resize: vi.fn(),
+      stop,
+      start,
+    } as unknown as Lenis;
+
+    setScrollY(400);
+    renderWithIntl(
+      <LenisContext.Provider
+        value={{
+          lenis: mockLenis,
+          addCallback: (cb) => callbacks.add(cb),
+          removeCallback: (cb) => callbacks.delete(cb),
+        }}
+      >
+        <ScrollToTop />
+      </LenisContext.Provider>,
+    );
+
+    // Idle wheel does not stop/start Lenis
+    fireEvent.wheel(window);
+    expect(stop).not.toHaveBeenCalled();
+    expect(start).not.toHaveBeenCalled();
+
+    const button = screen.getByRole('button', { name: en.label });
+    fireEvent.click(button);
+    expect(button).toHaveAttribute('data-scrolling', 'up');
+
+    fireEvent.touchStart(window);
+    expect(stop).toHaveBeenCalledTimes(1);
+    expect(start).toHaveBeenCalledTimes(1);
+    expect(stop.mock.invocationCallOrder[0]).toBeLessThan(start.mock.invocationCallOrder[0]);
+    expect(button).not.toHaveAttribute('data-scrolling');
+
+    // Also preserves stopped state if Lenis was already stopped when interrupted
+    (mockLenis as unknown as { isStopped: boolean }).isStopped = true;
+    fireEvent.click(button);
+    expect(button).toHaveAttribute('data-scrolling', 'up');
+    fireEvent.wheel(window);
+    expect(start).toHaveBeenCalledTimes(2);
+    expect(stop).toHaveBeenCalledTimes(2);
+    expect(start.mock.invocationCallOrder[1]).toBeLessThan(stop.mock.invocationCallOrder[1]);
+    expect(button).not.toHaveAttribute('data-scrolling');
+  });
+
   it('integrates with LenisProvider when smooth scrolling is active', async () => {
     vi.useFakeTimers();
     try {
