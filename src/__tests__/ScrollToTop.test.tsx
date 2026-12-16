@@ -64,6 +64,29 @@ describe('ScrollToTop', () => {
     expect(screen.queryByRole('button', { name: en.label })).toBeNull();
   });
 
+  it('recomputes the progress ring on viewport resize, cleans up the listener, and updates on next scroll', () => {
+    const removeSpy = vi.spyOn(window, 'removeEventListener');
+    setScrollY(500);
+    setScrollDimensions(2000, 1000);
+    const { unmount } = renderWithIntl(<ScrollToTop />);
+
+    const ring = screen.getByRole('button', { name: en.label }).querySelector('circle')!;
+    expect(Number(ring.style.strokeDashoffset)).toBeCloseTo(RING_CIRCUMFERENCE * 0.5);
+
+    // Viewport resize changes maxScroll to 2500 - 500 = 2000 -> progress 500 / 2000 = 0.25
+    setScrollDimensions(2500, 500);
+    fireEvent(window, new Event('resize'));
+    expect(Number(ring.style.strokeDashoffset)).toBeCloseTo(RING_CIRCUMFERENCE * 0.75);
+
+    // Next scroll also updates the progress ring (1000 / 2000 = 0.5)
+    setScrollY(1000);
+    fireEvent.scroll(window);
+    expect(Number(ring.style.strokeDashoffset)).toBeCloseTo(RING_CIRCUMFERENCE * 0.5);
+
+    unmount();
+    expect(removeSpy).toHaveBeenCalledWith('resize', expect.any(Function));
+  });
+
   it('renders cleanly on the server without touching window', () => {
     const markup = renderToStaticMarkup(
       <NextIntlClientProvider locale="en" messages={messages('en')} timeZone="UTC">

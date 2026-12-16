@@ -97,7 +97,11 @@ export default function ScrollToTop() {
     };
     updateFromNative();
     window.addEventListener("scroll", updateFromNative, { passive: true });
-    return () => window.removeEventListener("scroll", updateFromNative);
+    window.addEventListener("resize", updateFromNative, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", updateFromNative);
+      window.removeEventListener("resize", updateFromNative);
+    };
   }, [syncScrollState]);
 
   useEffect(() => {
