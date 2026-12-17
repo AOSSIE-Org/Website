@@ -9,10 +9,9 @@ import { useTranslations } from "next-intl";
 /** Vertical scroll distance (px) after which the Scroll to Top button appears. */
 export const SCROLL_THRESHOLD = 350;
 
-/** Smooth scroll durations (normal vs. reduced motion). */
+/** Smooth scroll durations for non-reduced-motion scrolling. */
 const LENIS_SCROLL_DURATION_S = 1.35;
 const FALLBACK_SCROLL_DURATION_MS = 700;
-const REDUCED_MOTION_DURATION_MS = 200;
 
 /** Radius and circumference of the circular scroll-progress indicator. */
 const RING_RADIUS = 20.5;
@@ -156,13 +155,18 @@ export default function ScrollToTop() {
 
     if (currentScroll <= 0) return;
 
-    // Smooth RAF fallback when Lenis is inactive (e.g. reduced-motion mode uses a shorter duration)
+    // Jump immediately when reduced motion is preferred; otherwise run smooth RAF fallback
+    if (prefersReducedMotion) {
+      window.scrollTo(0, 0);
+      syncScrollState(0);
+      return;
+    }
+
     scrollingUpRef.current = true;
     setScrollingUp(true);
-    const duration = prefersReducedMotion ? REDUCED_MOTION_DURATION_MS : FALLBACK_SCROLL_DURATION_MS;
     const startTime = performance.now();
     const step = (now: number) => {
-      const progress = Math.min((now - startTime) / duration, 1);
+      const progress = Math.min((now - startTime) / FALLBACK_SCROLL_DURATION_MS, 1);
       const nextTop = Math.round(currentScroll * (1 - easeOutQuart(progress)));
       window.scrollTo(0, nextTop);
       syncScrollState(nextTop);
@@ -190,12 +194,16 @@ export default function ScrollToTop() {
                 aria-label={t("label")}
                 title={t("label")}
                 data-scrolling={scrollingUp ? "up" : undefined}
-                initial={{ opacity: 0, y: 12 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: 12 }}
+                initial={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: 12 }}
+                animate={prefersReducedMotion ? { opacity: 1 } : { opacity: 1, y: 0 }}
+                exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: 12 }}
                 transition={{ duration: prefersReducedMotion ? 0.1 : 0.24, ease: [0.16, 1, 0.3, 1] }}
                 // 5. Hover and press feedback: subtle lift + theme-matched glow on hover, gentle scale-down on click
-                className={`pointer-events-auto group relative flex h-10 w-10 sm:h-9 sm:w-9 md:h-10 md:w-10 lg:h-11 lg:w-11 items-center justify-center rounded-full border bg-nav-bg backdrop-blur-md transition-[transform,opacity] duration-200 hover:-translate-y-0.5 hover:shadow-[0_6px_18px_-4px_color-mix(in_srgb,var(--heading-highlight)_45%,transparent)] active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-heading-highlight/60 cursor-pointer ${
+                className={`pointer-events-auto group relative flex h-10 w-10 sm:h-9 sm:w-9 md:h-10 md:w-10 lg:h-11 lg:w-11 items-center justify-center rounded-full border bg-nav-bg backdrop-blur-md duration-200 hover:shadow-[0_6px_18px_-4px_color-mix(in_srgb,var(--heading-highlight)_45%,transparent)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-heading-highlight/60 cursor-pointer ${
+                  prefersReducedMotion
+                    ? "transition-opacity"
+                    : "transition-[transform,opacity] hover:-translate-y-0.5 active:scale-95"
+                } ${
                   scrollingUp
                     ? "border-heading-highlight/70 text-foreground shadow-[0_6px_18px_-4px_color-mix(in_srgb,var(--heading-highlight)_45%,transparent)]"
                     : "border-border text-foreground-secondary shadow-card hover:border-foreground/25 hover:bg-hover hover:text-foreground"
@@ -243,7 +251,7 @@ export default function ScrollToTop() {
                         ? { duration: 0.7, times: [0, 0.4, 0.45, 1], ease: "easeInOut", repeat: Infinity }
                         : { duration: prefersReducedMotion ? 0.1 : 0.2 }
                     }
-                    className="transition-transform duration-200 group-hover:-translate-y-0.5"
+                    className={prefersReducedMotion ? undefined : "transition-transform duration-200 group-hover:-translate-y-0.5"}
                   >
                     <path d="M12 19V5" />
                     <path d="m5 12 7-7 7 7" />

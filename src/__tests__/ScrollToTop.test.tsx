@@ -169,15 +169,9 @@ describe('ScrollToTop', () => {
     expect(button).not.toHaveAttribute('data-scrolling');
   });
 
-  it('disables looping arrow animation and shortens durations when prefers-reduced-motion is enabled', async () => {
+  it('disables transforms, animations, and smooth scrolling when prefers-reduced-motion is enabled', async () => {
     matchingMedia.add('(prefers-reduced-motion: reduce)');
-    let now = 0;
-    vi.spyOn(performance, 'now').mockImplementation(() => now);
-    const rafQueue: FrameRequestCallback[] = [];
-    vi.spyOn(window, 'requestAnimationFrame').mockImplementation((cb) => {
-      rafQueue.push(cb);
-      return rafQueue.length;
-    });
+    const rafSpy = vi.spyOn(window, 'requestAnimationFrame');
 
     setScrollY(450);
     renderWithIntl(
@@ -187,18 +181,21 @@ describe('ScrollToTop', () => {
     );
     await act(async () => {});
     const button = screen.getByRole('button', { name: en.label });
-    fireEvent.click(button);
+    const arrowSvg = button.querySelector('svg[data-animate]')!;
+
+    // Entry/exit translation and hover/press transforms are disabled
+    expect(button).toHaveAttribute('data-animate', JSON.stringify({ opacity: 1 }));
+    expect(button).not.toHaveClass('hover:-translate-y-0.5', 'active:scale-95');
+    expect(arrowSvg).not.toHaveClass('group-hover:-translate-y-0.5');
 
     // Looping arrow animation is disabled in reduced-motion mode
-    expect(button.querySelector('svg[data-animate]')).toHaveAttribute(
-      'data-animate',
-      JSON.stringify({ y: 0, opacity: 1 }),
-    );
+    expect(arrowSvg).toHaveAttribute('data-animate', JSON.stringify({ y: 0, opacity: 1 }));
 
-    // Shortened 200ms duration reaches top at 200ms
-    now = 200;
-    act(() => rafQueue.at(-1)!(now));
+    // Clicking scrolls immediately without scheduling a RAF animation
+    fireEvent.click(button);
+    expect(rafSpy).not.toHaveBeenCalled();
     expect(window.scrollTo).toHaveBeenLastCalledWith(0, 0);
+    expect(screen.queryByRole('button', { name: en.label })).toBeNull();
   });
 
   it('ignores fallback scroll when native scroll is already 0', () => {
