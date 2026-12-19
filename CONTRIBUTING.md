@@ -19,9 +19,10 @@ If you have questions, feedback, or want to discuss ideas before building:
 - **npm**: `v9` or higher
 
 ### 2. Fork & Clone
+[Fork the repository](https://github.com/AOSSIE-Org/Website/fork), then clone your fork:
 ```bash
-git clone https://github.com/AOSSIE-Org/Resonate-Website.git
-cd Resonate-Website
+git clone https://github.com/<YOUR_USERNAME>/Website.git
+cd Website
 ```
 
 ### 3. Install Dependencies
