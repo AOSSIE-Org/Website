@@ -1,5 +1,5 @@
 import { render, screen, fireEvent } from '@testing-library/react';
-import { describe, it, expect, vi } from 'vitest';
+import { describe, it, expect, vi, afterEach } from 'vitest';
 
 const mockReplace = vi.fn();
 
@@ -37,5 +37,16 @@ describe('LanguageSwitcher Component', () => {
     fireEvent.change(selectElement, { target: { value: 'hi' } });
 
     expect(mockReplace).toHaveBeenCalledWith('/en', { locale: 'hi' });
+  });
+});
+
+
+describe('language switching with a URL fragment', () => {
+  afterEach(() => window.history.replaceState({}, '', '/'));
+  it('preserves the query and fragment when changing locale', () => {
+    window.history.replaceState({}, '', '/en?source=home#projects');
+    render(<LanguageSwitcher />);
+    fireEvent.change(screen.getByRole('combobox', { name: /label/i }), { target: { value: 'hi' } });
+    expect(mockReplace).toHaveBeenCalledWith('/en?source=home#projects', { locale: 'hi' });
   });
 });
