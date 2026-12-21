@@ -348,6 +348,10 @@ const lenis = useLenis(({ scroll, limit, velocity, direction }) => {
 
 ### Getting Started
 
+Prerequisites:
+- **Node.js** `v22.13.0` or higher (matches CI and `engines` in `package.json`)
+- **npm** `v9` or higher
+
 Install the project dependencies:
 ```bash
 npm install
@@ -388,6 +392,25 @@ The site is a static export (`output: "export"`), so `npm run start` is not used
 npm run build
 npx serve out
 ```
+
+### Before Opening a Pull Request
+
+Run the same checks as CI:
+```bash
+npm run lint
+npm run test:coverage   # Vitest; fails below 90% coverage
+npm run build
+```
+
+- **Tests are required for new code.** Any new page, component or helper needs tests in `src/__tests__/` to keep lines, statements, functions and branches at 90% or more. Render components with React Testing Library inside `NextIntlClientProvider` (see `renderWithIntl` in [`src/__tests__/test-utils/render.tsx`](src/__tests__/test-utils/render.tsx)), assert on behaviour rather than snapshots, and prefer [fast-check](https://fast-check.dev) property tests where the input space is large. Do not add files to the coverage exclusions to meet the threshold.
+- **Developer Certificate of Origin (DCO):** your commits must adhere to [`DCO.md`](DCO.md).
+
+### Code Style & Architecture
+
+- **Next.js 16 App Router:** Use React Server Components by default. Use `"use client"` only for interactive stateful components.
+- **Tailwind CSS v4:** Use central semantic CSS variables (`bg-background`, `text-foreground`). Avoid ad-hoc inline dark classes.
+- **Internationalization (i18n):** User-visible strings go into all 13 catalogs in `src/messages/` (the content tests fail on missing keys or placeholders). Use navigation helpers from `src/i18n/navigation.ts`, and logical CSS properties so RTL locales (Arabic, Urdu) lay out correctly.
+- **Zero TODOs Policy:** Ensure all code, documentation, and metadata files contain no remaining `TODO` placeholders.
 
 ---
 
@@ -435,6 +458,9 @@ You can contribute by:
 
 If you want to get in touch with us first before contributing, join our community:
 - **Discord:** [AOSSIE Discord Channel](https://discord.gg/hjUhu33uAn)
+- **Discord Channel:** [#landing-pages](https://discord.com/channels/1022871757289422898/1458840574076387448) in the AOSSIE Discord server (join the server first; the channel link only opens for members)
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for how we work together.
 
 ---
 
