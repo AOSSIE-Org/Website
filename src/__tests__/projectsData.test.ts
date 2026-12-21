@@ -3,10 +3,12 @@ import fc from 'fast-check';
 import {
   getAllProjects,
   getLastActivity,
+  getOrganization,
   getProjectStars,
   getRepoStars,
   githubUrl,
   hasOwnDiscordChannel,
+  ORGANIZATION_GITHUB,
   type Project,
 } from '../lib/projectsData';
 import { REPO_STATS } from '../lib/repoStats';
@@ -27,6 +29,12 @@ const project = (fullNames: string[], discordUrl = 'https://discord.gg/x'): Proj
 describe('project helpers', () => {
   it('builds GitHub URLs from owner/name', () => {
     expect(githubUrl({ fullName: 'AOSSIE-Org/Resonate' })).toBe('https://github.com/AOSSIE-Org/Resonate');
+  });
+
+  it('maps the primary repository owner to its organization, defaulting to AOSSIE', () => {
+    expect(getOrganization(project(['StabilityNexus/Fate-EVM-Frontend']))).toBe('Stability Nexus');
+    expect(getOrganization(project(['DjedAlliance/StablePay']))).toBe('Djed Alliance');
+    expect(getOrganization(project(['someone-else/repo']))).toBe('AOSSIE');
   });
 
   it('distinguishes a project channel from a server invite', () => {
@@ -69,10 +77,11 @@ describe('PROJECTS_DATA integrity', () => {
     expect(new Set(slugs).size).toBe(slugs.length);
   });
 
-  it('only lists repositories hosted by AOSSIE-Org', () => {
+  it('gives every project a repository hosted by one of the three organizations', () => {
+    const owners = Object.values(ORGANIZATION_GITHUB).map((url) => url.split('/').pop());
     for (const p of projects) {
       expect(p.repositories.length, p.slug).toBeGreaterThan(0);
-      for (const repo of p.repositories) expect(repo.fullName.split('/')[0], p.slug).toBe('AOSSIE-Org');
+      expect(owners, p.slug).toContain(p.repositories[0].fullName.split('/')[0]);
     }
   });
 

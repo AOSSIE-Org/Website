@@ -5,16 +5,34 @@
  * project's README / GitHub metadata. Discord links point to the project's own
  * channel or #projects thread when one exists (see the Gitcord config in
  * AOSSIE-Org/Gitcord-GithubDiscordBot), otherwise to the relevant server invite.
+ *
+ * Projects hosted under StabilityNexus and DjedAlliance are part of the AOSSIE
+ * umbrella (see AOSSIE-Org/Info › Programs/GoogleSummerOfCode).
  */
 
 import { REPO_STATS } from "./repoStats";
-import { DISCORD_INVITE_URL, GITHUB_URL } from "@/config/links";
+import { DISCORD_INVITE_URL, GITHUB_ORG_URL, GITHUB_URL } from "@/config/links";
 
 export const TOPICS =["Blockchain", "Artificial Intelligence", "Mobile"] as const;
 export type Topic = (typeof TOPICS)[number];
 
 export const THEMES = ["Communication", "Education", "Finance", "Sustainability", "Infrastructure"] as const;
 export type Theme = (typeof THEMES)[number];
+
+export const ORGANIZATIONS = ["AOSSIE", "Stability Nexus", "Djed Alliance"] as const;
+export type Organization = (typeof ORGANIZATIONS)[number];
+
+export const ORGANIZATION_GITHUB: Record<Organization, string> = {
+  AOSSIE: GITHUB_ORG_URL,
+  "Stability Nexus": "https://github.com/StabilityNexus",
+  "Djed Alliance": "https://github.com/DjedAlliance",
+};
+
+const OWNER_TO_ORGANIZATION: Record<string, Organization> = {
+  "AOSSIE-Org": "AOSSIE",
+  StabilityNexus: "Stability Nexus",
+  DjedAlliance: "Djed Alliance",
+};
 
 export interface Repository {
   /** "owner/name" on GitHub */
@@ -42,9 +60,12 @@ export interface Project {
 }
 
 const AOSSIE_GUILD = "https://discord.com/channels/1022871757289422898";
+const STABILITY_NEXUS_GUILD = "https://discord.com/channels/995968619034984528";
 export const AOSSIE_DISCORD_INVITE = DISCORD_INVITE_URL;
+export const STABILITY_NEXUS_DISCORD_INVITE = "https://discord.gg/fuuWX4AbJt";
 
 const aossieChannel = (id: string) => `${AOSSIE_GUILD}/${id}`;
+const stabilityChannel = (id: string) => `${STABILITY_NEXUS_GUILD}/${id}`;
 
 export const PROJECTS_DATA: Project[] = [
   // ---------------------------------------------------------------- Communication
@@ -229,6 +250,16 @@ export const PROJECTS_DATA: Project[] = [
     websiteUrl: "https://dontcompete.vercel.app",
   },
   {
+    slug: "minichain",
+    name: "MiniChain",
+    description: "A minimal blockchain for education, research and innovation.",
+    logo: "/brand/project_svgs/minichain_logo.svg",
+    topics: ["Blockchain"],
+    themes: ["Education"],
+    repositories: [{ fullName: "StabilityNexus/MiniChain", language: "Python" }],
+    discordUrl: stabilityChannel("1471163521877410045"),
+  },
+  {
     slug: "mind-the-word",
     name: "MindTheWord",
     description: "A browser extension that helps you learn a new language by translating a few words on every page you visit.",
@@ -269,6 +300,111 @@ export const PROJECTS_DATA: Project[] = [
 
   // ---------------------------------------------------------------- Finance
   {
+    slug: "djed",
+    name: "Djed",
+    description: "A formally verified, crypto-backed autonomous stablecoin protocol.",
+    about:
+      "Djed keeps a stablecoin pegged through a dual-coin design: a StableCoin that tracks a target price and a ReserveCoin that backs it and absorbs volatility. The Djed Alliance maintains the Solidity contracts, web dashboards and the oracle contracts and off-chain poster that feed prices on-chain.",
+    logo: "/brand/project_svgs/djed_alliance_logo.svg",
+    topics: ["Blockchain"],
+    themes: ["Finance"],
+    repositories: [
+      { fullName: "DjedAlliance/Djed-Solidity", language: "Solidity" },
+      { fullName: "DjedAlliance/Djed-Solidity-WebDashboard", language: "JavaScript" },
+      { fullName: "DjedAlliance/Djed-Solidity-ERC20BaseCoin-WebUI", language: "TypeScript" },
+      { fullName: "DjedAlliance/Oracle-Solidity", language: "Solidity" },
+      { fullName: "DjedAlliance/Oracle-Backend", language: "TypeScript" },
+      { fullName: "DjedAlliance/Oracle-FormalMethods" },
+    ],
+    discordUrl: STABILITY_NEXUS_DISCORD_INVITE,
+    websiteUrl: "https://djed.one",
+  },
+  {
+    slug: "stablepay",
+    name: "StablePay",
+    description: "A fully decentralised, client-side-only widget for accepting cryptocurrency and stablecoin payments.",
+    about:
+      "When embedded in a website, the StablePay widget talks directly to smart contracts, with no intermediary servers. Customers can pay in a chain's native cryptocurrency or in stablecoins backed by it, with automatic conversion between the two. A merchant dashboard shows received payments.",
+    logo: "/brand/project_svgs/stablepay_logo.svg",
+    topics: ["Blockchain"],
+    themes: ["Finance"],
+    repositories: [
+      { fullName: "DjedAlliance/StablePay", language: "JavaScript" },
+      { fullName: "DjedAlliance/StablePay-MerchantDashboard", language: "TypeScript" },
+      { fullName: "DjedAlliance/StablePay-LandingPage", language: "TypeScript" },
+      { fullName: "DjedAlliance/StablePay-MerchantWebsiteDemo", language: "TypeScript" },
+    ],
+    discordUrl: STABILITY_NEXUS_DISCORD_INVITE,
+    websiteUrl: "https://stablepay.stability.nexus/",
+  },
+  {
+    slug: "gluon",
+    name: "Gluon",
+    description: "An autonomous crypto-backed stablecoin protocol that splits reserves into stable and volatile tokens.",
+    about:
+      "Inspired by nuclear physics, Gluon splits an existing reserve asset into a stable “neutron” and a volatile “proton” through fission, and merges them back through fusion. It has implementations on EVM chains, Ergo and Solana, plus an SDK and a formalisation in the Rocq (Coq) prover.",
+    logo: "/brand/project_logos/gluon_logo.svg",
+    topics: ["Blockchain"],
+    themes: ["Finance"],
+    repositories: [
+      { fullName: "StabilityNexus/Gluon-EVM", language: "Solidity" },
+      { fullName: "StabilityNexus/Gluon-EVM-WebUI", language: "TypeScript" },
+      { fullName: "StabilityNexus/Gluon-Ergo-UI", language: "TypeScript" },
+      { fullName: "StabilityNexus/Gluon-Ergo-SDK", language: "TypeScript" },
+      { fullName: "StabilityNexus/Gluon-Solana", language: "TypeScript" },
+      { fullName: "StabilityNexus/Gluon-Formalization-Coq", language: "Rocq" },
+      { fullName: "StabilityNexus/Gluon-LandingPage", language: "TypeScript" },
+      { fullName: "StabilityNexus/Gluon-PyGluon-Simulator" },
+      { fullName: "DjedAlliance/Gluon-Ergo-WebUI" },
+      { fullName: "DjedAlliance/Gluon-Ergo-Backend-Contracts" },
+    ],
+    discordUrl: stabilityChannel("1283781488587837492"),
+    websiteUrl: "https://gluon.stability.nexus",
+  },
+  {
+    slug: "fate",
+    name: "Fate",
+    description: "Decentralised, perpetual prediction pools where users buy and sell bullCoins and bearCoins.",
+    about:
+      "Fate replaces order books with a dual-vault design so users can speculate on price trends in an always-on market with no expiry. It runs on EVM chains, Sui and Solana, with price feeds from multiple oracle providers.",
+    logo: "/brand/project_svgs/fate_logo.svg",
+    topics: ["Blockchain"],
+    themes: ["Finance"],
+    repositories: [
+      { fullName: "StabilityNexus/Fate-EVM-Frontend", language: "TypeScript" },
+      { fullName: "StabilityNexus/Fate-Sui-Frontend", language: "TypeScript" },
+      { fullName: "StabilityNexus/Fate-Solana", language: "Rust" },
+      { fullName: "StabilityNexus/Fate-Solana-WebUI", language: "TypeScript" },
+      { fullName: "StabilityNexus/Fate-LandingPage", language: "TypeScript" },
+    ],
+    discordUrl: stabilityChannel("1324064370883301386"),
+    websiteUrl: "https://evm.fate.stability.nexus/",
+  },
+  {
+    slug: "tectonic",
+    name: "Tectonic",
+    description: "A stablecoin protocol for EVM chains, with a web UI to explore deployments, EquityCoins and trigger redemptions.",
+    logo: "/brand/project_logos/tectonic_logo.png",
+    topics: ["Blockchain"],
+    themes: ["Finance"],
+    repositories: [{ fullName: "StabilityNexus/Tectonic-EVM-WebUI", language: "TypeScript" }],
+    discordUrl: stabilityChannel("1503320626096635935"),
+    websiteUrl: "https://stabilitynexus.github.io/Tectonic-EVM-WebUI/",
+  },
+  {
+    slug: "chainvoice",
+    name: "Chainvoice",
+    description: "A decentralised invoicing platform for tamper-proof invoice creation, management and payment on-chain.",
+    about:
+      "Chainvoice uses EVM-compatible smart contracts to automate invoice payment flows and reduce reliance on intermediaries. Users can create invoices, manage payments and track transaction history transparently.",
+    logo: "/brand/project_svgs/chainvoice_logo.svg",
+    topics: ["Blockchain"],
+    themes: ["Finance"],
+    repositories: [{ fullName: "StabilityNexus/Chainvoice", language: "JavaScript" }],
+    discordUrl: stabilityChannel("1328282666335993856"),
+    websiteUrl: "https://chainvoice.stability.nexus/",
+  },
+  {
     slug: "zplit",
     name: "Zplit",
     description: "A privacy-first mobile app for splitting group expenses, with offline use and peer-to-peer sync.",
@@ -277,8 +413,11 @@ export const PROJECTS_DATA: Project[] = [
     logo: "/brand/project_svgs/zplit_logo.svg",
     topics: ["Mobile", "Blockchain"],
     themes: ["Finance"],
-    repositories: [{ fullName: "AOSSIE-Org/Zplit-Website" }],
-    discordUrl: AOSSIE_DISCORD_INVITE,
+    repositories: [
+      { fullName: "StabilityNexus/Zplit", language: "Dart" },
+      { fullName: "AOSSIE-Org/Zplit-Website" },
+    ],
+    discordUrl: STABILITY_NEXUS_DISCORD_INVITE,
   },
   {
     slug: "supportusbutton",
@@ -437,6 +576,34 @@ export const PROJECTS_DATA: Project[] = [
     discordUrl: AOSSIE_DISCORD_INVITE,
   },
   {
+    slug: "identity-tokens",
+    name: "Decentralized Identity Tokens",
+    description: "Self-issued, NFT-based identity tokens that anyone can attest to, building an on-chain web of trust.",
+    about:
+      "Think of it as a passport you issue to yourself, with no government, institution or middleman required. Identity tokens can carry optional metadata, and other token holders can vouch for them on-chain.",
+    logo: "/brand/project_svgs/dit_logo.svg",
+    topics: ["Blockchain"],
+    themes: ["Infrastructure"],
+    repositories: [
+      { fullName: "StabilityNexus/IdentityTokens-EVM-Contracts", language: "Solidity" },
+      { fullName: "StabilityNexus/IdentityTokens-EVM-Frontend", language: "TypeScript" },
+    ],
+    discordUrl: stabilityChannel("1461697098767532269"),
+    websiteUrl: "http://dit.stability.nexus/",
+  },
+  {
+    slug: "tnt",
+    name: "TNT",
+    description: "Trust Network Tokens: a non-transferable ERC-721 framework for issuing and revoking verifiable trust credentials.",
+    about:
+      "Organisations deploy their own TNT contract through a factory, issue tokens to users, optionally revoke them, and keep a chain-verifiable registry of trust relationships.",
+    logo: "/brand/project_svgs/tnt_logo.svg",
+    topics: ["Blockchain"],
+    themes: ["Infrastructure"],
+    repositories: [{ fullName: "StabilityNexus/TNT", language: "TypeScript" }],
+    discordUrl: STABILITY_NEXUS_DISCORD_INVITE,
+  },
+  {
     slug: "agora-blockchain",
     name: "Agora Blockchain",
     description: "Tamper-proof elections that bring Agora's voting algorithms on-chain.",
@@ -583,6 +750,213 @@ export const PROJECTS_DATA: Project[] = [
     websiteUrl: "https://www.npmjs.com/package/@aossie-org/idb-backup",
   },
 
+  // ---------------------------------------------------------------- Stability Nexus
+  {
+    slug: "bene",
+    name: "Bene",
+    description: "A trustless fundraising protocol: projects only access funds if they reach their goal, and funders receive Proof-of-Funding tokens.",
+    about:
+      "Project owners create a funding vault with an exchange rate, a minimum funding goal and a deadline. Funders receive proof-of-funding tokens; if the goal is not met in time, they can get their money back. Bene runs on EVM chains and on Ergo, with a fully client-side interface.",
+    logo: "/brand/project_logos/bene_logo.png",
+    topics: ["Blockchain"],
+    themes: ["Finance"],
+    repositories: [
+      { fullName: "StabilityNexus/Bene-FundRaising-EVM-Contracts" },
+      { fullName: "StabilityNexus/Bene-FundRaising-EVM-Frontend" },
+      { fullName: "StabilityNexus/BenefactionPlatform-Ergo" },
+      { fullName: "StabilityNexus/Bene-LandingPage" },
+    ],
+    discordUrl: stabilityChannel("1311251432359591967"),
+    websiteUrl: "https://bene-evm.stability.nexus/",
+  },
+  {
+    slug: "orb-oracle",
+    name: "Orb Oracle",
+    description: "Decentralised oracles: browse data feeds, submit values, and deploy base or composed oracles on-chain.",
+    about:
+      "Orb Oracle lets anyone launch governance-backed base oracles or compose new ones from existing feeds, with time-weighted price intervals tracked on-chain. The Poster service automates value submissions from sources such as Chainlink, Pyth or REST APIs, and the protocol has been formalised in the Rocq prover.",
+    logo: "/brand/project_logos/orb_oracle_logo.png",
+    topics: ["Blockchain"],
+    themes: ["Infrastructure"],
+    repositories: [
+      { fullName: "StabilityNexus/OrbOracle-EVM-Frontend", language: "TypeScript" },
+      { fullName: "StabilityNexus/OrbOracle-Poster", language: "TypeScript" },
+      { fullName: "StabilityNexus/OrbOracle-Formalization" },
+      { fullName: "StabilityNexus/OrbOracle-Solana" },
+    ],
+    discordUrl: stabilityChannel("1504406274693922837"),
+  },
+  {
+    slug: "windmill",
+    name: "Windmill Exchange",
+    description: "An auction-based on-chain exchange where orders are matched by keeper bots along dynamic pricing curves.",
+    about:
+      "Instead of a central limit order book, Windmill stores buy and sell orders on-chain and lets autonomous keepers match them as Dutch-auction price curves evolve. Keepers earn matching rewards and all settlements happen atomically on-chain.",
+    logo: "/brand/project_logos/windmill_logo.png",
+    topics: ["Blockchain"],
+    themes: ["Finance"],
+    repositories: [
+      { fullName: "StabilityNexus/Windmill-EVM-Contracts" },
+      { fullName: "StabilityNexus/Windmill-EVM-WebUI" },
+      { fullName: "StabilityNexus/Windmill-EVM-Keeper" },
+    ],
+    discordUrl: stabilityChannel("1458849723296256050"),
+  },
+  {
+    slug: "maelstrom",
+    name: "Maelstrom",
+    description: "A decentralised liquidity protocol for ERC-20 tokens with customisable buy and sell pricing curves.",
+    logo: "/brand/project_logos/maelstrom_logo.png",
+    topics: ["Blockchain"],
+    themes: ["Finance"],
+    repositories: [
+      { fullName: "StabilityNexus/Maelstrom-WebUI" },
+      { fullName: "StabilityNexus/Maelstrom-Solidity" },
+    ],
+    discordUrl: STABILITY_NEXUS_DISCORD_INVITE,
+  },
+  {
+    slug: "hammer-auction-house",
+    name: "Hammer Auction House",
+    description: "A decentralised auction platform supporting English, Dutch, all-pay and Vickrey auctions for NFTs and tokens.",
+    logo: "/brand/project_logos/hammer_logo.png",
+    topics: ["Blockchain"],
+    themes: ["Finance"],
+    repositories: [
+      { fullName: "StabilityNexus/HammerAuctionHouse-WebUI" },
+      { fullName: "StabilityNexus/HammerAuctionHouse-Solidity" },
+    ],
+    discordUrl: STABILITY_NEXUS_DISCORD_INVITE,
+  },
+  {
+    slug: "hodlcoin",
+    name: "hodlCoin",
+    description: "Self-stabilising staking vaults whose price is mathematically proven to always increase.",
+    about:
+      "Anyone can create a hodlCoin staking vault for an ERC-20 token. Unstaking fees reward vault creators and long-term stakers, and there are implementations for EVM chains and Ergo.",
+    topics: ["Blockchain"],
+    themes: ["Finance"],
+    repositories: [{ fullName: "StabilityNexus/hodlCoin-Solidity-WebUI" }],
+    discordUrl: STABILITY_NEXUS_DISCORD_INVITE,
+  },
+  {
+    slug: "karma",
+    name: "Karma",
+    description: "Decentralised prediction pools with internal oracles.",
+    topics: ["Blockchain"],
+    themes: ["Finance"],
+    repositories: [
+      { fullName: "StabilityNexus/Karma-EVM-Contracts" },
+      { fullName: "StabilityNexus/Karma-EVM-Frontend" },
+    ],
+    discordUrl: STABILITY_NEXUS_DISCORD_INVITE,
+  },
+  {
+    slug: "fairfund",
+    name: "FairFund",
+    description: "Community-driven funding: deploy vaults, deposit funds, vote on proposals and distribute funds transparently.",
+    logo: "/brand/project_logos/fairfund_logo.png",
+    topics: ["Blockchain"],
+    themes: ["Finance"],
+    repositories: [{ fullName: "StabilityNexus/FairFund" }],
+    discordUrl: STABILITY_NEXUS_DISCORD_INVITE,
+  },
+  {
+    slug: "bountiful",
+    name: "Bountiful",
+    description: "Fund development through open competition: bounty rewards are released only when a problem is verifiably solved.",
+    topics: ["Blockchain"],
+    themes: ["Finance"],
+    repositories: [{ fullName: "StabilityNexus/Bountiful-BountyPlatform-Ergo" }],
+    discordUrl: STABILITY_NEXUS_DISCORD_INVITE,
+  },
+  {
+    slug: "raindrop",
+    name: "RainDrop",
+    description: "A decentralised token distribution platform for airdrops and token claims.",
+    topics: ["Blockchain"],
+    themes: ["Finance"],
+    repositories: [
+      { fullName: "StabilityNexus/RainDrop-Frontend" },
+      { fullName: "StabilityNexus/RainDrop-Solidity" },
+    ],
+    discordUrl: STABILITY_NEXUS_DISCORD_INVITE,
+  },
+  {
+    slug: "clowder",
+    name: "Clowder",
+    description: "Create and manage Contribution Accounting Tokens (CATs) that track value contributions inside decentralised organisations.",
+    topics: ["Blockchain"],
+    themes: ["Finance"],
+    repositories: [{ fullName: "StabilityNexus/Clowder" }],
+    discordUrl: STABILITY_NEXUS_DISCORD_INVITE,
+  },
+  {
+    slug: "xops",
+    name: "XOps",
+    description: "A CI/CD-native value transfer engine, shipped as a GitHub Action: merged PRs become signed, on-chain payments.",
+    about:
+      "A repository event such as a merged pull request produces a payment intent; a human signs it, the workflow settles it on-chain and posts a receipt back. It runs in your own CI, needs no project-operated server, and defaults to a safe dry-run mode.",
+    logo: "/brand/project_logos/xops_logo.png",
+    topics: ["Blockchain"],
+    themes: ["Finance", "Infrastructure"],
+    repositories: [{ fullName: "StabilityNexus/GitPay" }],
+    discordUrl: AOSSIE_DISCORD_INVITE,
+  },
+  {
+    slug: "walletlink",
+    name: "WalletLink",
+    description: "A free, SaaS-independent way to connect frontends to EVM wallets, and a drop-in replacement for WalletConnect-based stacks.",
+    topics: ["Blockchain"],
+    themes: ["Infrastructure"],
+    repositories: [{ fullName: "StabilityNexus/WalletLink" }],
+    discordUrl: stabilityChannel("1525366355682000948"),
+  },
+  {
+    slug: "vouchme",
+    name: "VouchMe",
+    description: "A blockchain-based testimonial system for building a transparent, verifiable reputation.",
+    logo: "/brand/project_logos/vouchme_logo.png",
+    topics: ["Blockchain"],
+    themes: ["Infrastructure"],
+    repositories: [{ fullName: "StabilityNexus/VouchMe" }],
+    discordUrl: STABILITY_NEXUS_DISCORD_INVITE,
+  },
+  {
+    slug: "treee",
+    name: "Treee",
+    description: "Document tree plantations, mint them as NFTs and explore nearby green initiatives on a map.",
+    about:
+      "Treee's mobile app and Solidity contracts provide on-chain verification of planted trees, organisation management and NFT issuance, for transparent and auditable sustainability tracking.",
+    logo: "/brand/project_logos/treee_logo.png",
+    topics: ["Blockchain", "Mobile"],
+    themes: ["Sustainability"],
+    repositories: [
+      { fullName: "StabilityNexus/Treee" },
+      { fullName: "StabilityNexus/Treee-Solidity" },
+    ],
+    discordUrl: STABILITY_NEXUS_DISCORD_INVITE,
+  },
+  {
+    slug: "plaza",
+    name: "Plaza",
+    description: "A map-first, on-chain coordination hub for creating and contributing to location-anchored impact projects.",
+    logo: "/brand/project_logos/plaza_logo.png",
+    topics: ["Blockchain"],
+    themes: ["Sustainability"],
+    repositories: [{ fullName: "StabilityNexus/Plaza" }],
+    discordUrl: STABILITY_NEXUS_DISCORD_INVITE,
+  },
+  {
+    slug: "stable-viewpoints",
+    name: "Stable Viewpoints",
+    description: "An independent publication with well-researched articles on how technology can bring stability to the world.",
+    topics: [],
+    themes: ["Education", "Communication"],
+    repositories: [{ fullName: "StabilityNexus/StableViewpoints" }],
+    discordUrl: STABILITY_NEXUS_DISCORD_INVITE,
+  },
+
   // ---------------------------------------------------------------- Research (archived)
   {
     slug: "scavenger",
@@ -628,6 +1002,11 @@ export const PROJECTS_DATA: Project[] = [
 
 export function githubUrl(repo: Repository): string {
   return `${GITHUB_URL}/${repo.fullName}`;
+}
+
+/** The GitHub organization that hosts a project's primary repository. */
+export function getOrganization(project: Project): Organization {
+  return OWNER_TO_ORGANIZATION[project.repositories[0].fullName.split("/")[0]] ?? "AOSSIE";
 }
 
 /** True when `discordUrl` points to the project's own channel rather than a server invite. */

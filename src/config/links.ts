@@ -19,6 +19,8 @@ export const GITHUB_SPONSORS_URL = `${GITHUB_URL}/sponsors/AOSSIE-Org`;
 
 /** Supporter and partner websites. */
 export const GSOC_URL = 'https://summerofcode.withgoogle.com/';
+export const STABILITY_NEXUS_URL = 'https://stability.nexus/';
+export const DJED_URL = 'https://djed.one/';
 
 /** Official accounts, shown in the hero and footer. */
 export const SOCIAL_LINKS = {

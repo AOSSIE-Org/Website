@@ -51,12 +51,34 @@ const ha: Record<string, ProjectText> = {
     description: "Dandali mai aiki gaba ɗaya a cikin naʼurarka, cikin containers, wanda AI agents ke tafiyarwa, kuma yake mayar da PDF ɗin manhajar karatu (syllabus) zuwa kayan shirin jarrabawa.",
     about: "LibrEd yana ɗauko, rarrabawa da samar da kayan karatu daga PDF ɗin syllabus ta amfani da LLMs na cikin naʼura ta hanyar Ollama. Dukkan aiki yana gudana a kan kwamfutarka ba tare da APIs na waje ko dogaro da cloud ba, kuma dukkan tsarin yana aiki ta Docker Compose.",
   },
+  minichain: { description: "Ƙaramin blockchain don ilimi, bincike da ƙirƙira." },
   "mind-the-word": {
     description: "Ƙarin burauza da ke taimaka maka koyon sabon harshe ta hanyar fassara ʼyan kalmomi a kowane shafin da ka ziyarta.",
     about: "Saboda ʼyan kalmomi kaɗan ne kawai ake fassarawa a kowane shafi, yana da sauƙi a gane maʼanarsu daga mahallin da suke, ta haka ake koyon sababbin kalmomi cikin sauƙi yayin da kake lilo a harshenka na asali.",
   },
   starcross: { description: "Manhajar ilimin taurari don kallon taurari, duniyoyi da ƙungiyoyin taurari bisa ainihin wurin da kake." },
   "aossie-scholar": { description: "Ƙarin burauzar Chrome da ke lissafa maʼaunan ƙwazon masu bincike daga bayanansu na Google Scholar." },
+  djed: {
+    description: "Ƙaʼidar stablecoin mai cin gashin kanta, wadda kuɗin crypto ke mara wa baya, kuma aka tabbatar da ingancinta ta hanyar lissafi.",
+    about: "Djed yana riƙe darajar stablecoin ta hanyar tsarin kuɗi biyu: StableCoin da ke bin farashin da aka sa gaba, da ReserveCoin da ke mara masa baya tare da ɗaukar sauye-sauyen farashi. Djed Alliance ce ke kula da kwangilolin Solidity, dashboards na yanar gizo, da kwangilolin oracle da kuma sabis ɗin da ke wajen blockchain mai tura farashi zuwa kan blockchain.",
+  },
+  stablepay: {
+    description: "Widget ɗin karɓar kuɗin crypto da stablecoin, gaba ɗaya mara cibiya, wanda ke aiki a ɓangaren mai amfani kaɗai.",
+    about: "Idan aka saka widget ɗin StablePay a shafin yanar gizo, yana magana kai tsaye da smart contracts, ba tare da sabar masu shiga tsakani ba. Kwastomomi za su iya biya da kuɗin crypto na asali na blockchain ɗin ko da stablecoins da ke dogara da shi, tare da canjin kai tsaye tsakanin su biyun. Dashboard na ʼyan kasuwa yana nuna kuɗaɗen da aka karɓa.",
+  },
+  gluon: {
+    description: "Ƙaʼidar stablecoin mai cin gashin kanta, wadda crypto ke mara wa baya, kuma take raba ajiya zuwa tokens masu tsayayyen farashi da masu sauyin farashi.",
+    about: "Bisa wahayi daga kimiyyar nukiliya, Gluon yana raba wata kadara ta ajiya zuwa “neutron” mai tsayayyen farashi da “proton” mai sauyin farashi ta hanyar fission, sannan ya sake haɗa su ta hanyar fusion. Yana da nauʼoʼi a kan EVM chains, Ergo da Solana, tare da SDK da kuma tabbatarwa ta lissafi a cikin Rocq (Coq) prover.",
+  },
+  fate: {
+    description: "Wuraren hasashe mara cibiya kuma marasa ƙarewa, inda masu amfani ke saye da sayar da bullCoins da bearCoins.",
+    about: "Fate yana maye gurbin littattafan oda da tsarin taskoki biyu, domin masu amfani su yi hasashe kan yanayin farashi a kasuwa da ke buɗe koyaushe ba tare da waʼadin ƙarewa ba. Yana aiki a kan EVM chains, Sui da Solana, tare da bayanan farashi daga masu samar da oracle daban-daban.",
+  },
+  tectonic: { description: "Ƙaʼidar stablecoin don EVM chains, tare da shafin yanar gizo don bincika ayyukan da aka ƙaddamar, EquityCoins da kuma fara fanso (redemption)." },
+  chainvoice: {
+    description: "Dandalin rasit mara cibiya don ƙirƙira, sarrafawa da biyan rasit a kan blockchain ba tare da yiwuwar a yi musu kutse ba.",
+    about: "Chainvoice yana amfani da smart contracts masu dacewa da EVM don sarrafa biyan rasit kai tsaye da rage dogaro da masu shiga tsakani. Masu amfani za su iya ƙirƙirar rasit, sarrafa biya da bin diddigin tarihin cinikayya a fili.",
+  },
   zplit: {
     description: "Manhajar wayar hannu mai fifita sirri don raba kuɗaɗen kashewa na rukuni, mai aiki ba tare da intanet ba, da daidaita bayanai tsakanin naʼurori kai tsaye.",
     about: "Zplit yana bin diddigin kashe kuɗi, sarrafa rukuni da lissafin bashi ba tare da sabar ta tsakiya ba. Bayananka suna nan a kan naʼurarka, kuma ana daidaita su tsakanin naʼurori kai tsaye ta Wi-Fi Direct, Bluetooth ko NFC.",
@@ -103,6 +125,14 @@ const ha: Record<string, ProjectText> = {
   },
   "ai-keyboard": { description: "Madannin rubutu mai amfani da AI don naʼurorin hannu." },
   "open-verifiable-llm": { description: "LLMs buɗaɗɗu gaba ɗaya, masu buɗaɗɗun weights da buɗaɗɗun bayanai, waɗanda za a iya tabbatar da horonsu da kansu, kuma suke aiki a cikin naʼura." },
+  "identity-tokens": {
+    description: "Tokens na shaidar mutum bisa NFT da mutum ke bayarwa da kansa, waɗanda kowa zai iya tabbatarwa, don gina tsarin amana a kan blockchain.",
+    about: "Ka ɗauke shi kamar fasfo da kake bai wa kanka, ba tare da buƙatar gwamnati, cibiya ko mai shiga tsakani ba. Tokens na shaida za su iya ɗaukar ƙarin bayanai idan ana so, kuma sauran masu tokens za su iya tabbatar da su a kan blockchain.",
+  },
+  tnt: {
+    description: "Trust Network Tokens: tsarin ERC-721 da ba a iya mikawa ga wani, don bayarwa da soke takardun shaidar amana da za a iya tabbatarwa.",
+    about: "Ƙungiyoyi suna ƙaddamar da kwangilar TNT tasu ta hanyar factory, suna bai wa masu amfani tokens, suna iya soke su idan suka so, kuma suna riƙe rajistar alaƙar amana da za a iya tabbatarwa a kan blockchain.",
+  },
   "agora-blockchain": {
     description: "Zaɓuɓɓuka da ba za a iya yi musu maguɗi ba, masu kawo algorithms na ƙidayar ƙuriʼa na Agora kan blockchain.",
     about: "Agora Blockchain yana ɗora algorithms na ƙidayar ƙuriʼa kamar Borda, IRV da Oklahoma a kan smart contracts, domin kada masu gudanarwa, maharan intanet ko duk wanda ke da damar shiga rumbun bayanai su iya sauya ƙuriʼu.",
@@ -142,6 +172,41 @@ const ha: Record<string, ProjectText> = {
   },
   autoinitialissues: { description: "GitHub Action da ke cika sababbin maʼajiyoyi da issues na farawa masu kyakkyawan bayani, daga tarin da aka riga aka shirya ko ta hanyar AI." },
   "idb-backup": { description: "Ƙaramin ɗakin karatu na TypeScript don yin ajiyar kwafi da dawo da rumbunan bayanai na IndexedDB a matsayin JSON mai kiyaye nauʼin bayanai." },
+  bene: {
+    description: "Ƙaʼidar tara kuɗi wadda ba ta buƙatar amana: ayyuka suna samun kuɗin ne kawai idan sun cimma burinsu, kuma masu bayar da kuɗi suna samun tokens na Proof-of-Funding.",
+    about: "Masu ayyuka suna ƙirƙirar taskar tara kuɗi tare da farashin musaya, mafi ƙarancin burin kuɗi da waʼadi. Masu bayar da kuɗi suna samun tokens na shaidar bayar da kuɗi; idan ba a cimma burin cikin lokaci ba, za su iya karɓar kuɗinsu. Bene yana aiki a kan EVM chains da Ergo, tare da shafin mai amfani da ke aiki gaba ɗaya a ɓangaren mai amfani.",
+  },
+  "orb-oracle": {
+    description: "Oracles mara cibiya: bincika hanyoyin bayanai, shigar da ƙima, da ƙaddamar da oracles na asali ko na haɗe a kan blockchain.",
+    about: "Orb Oracle yana ba kowa damar ƙaddamar da oracles na asali da tsarin shugabanci ke mara wa baya, ko haɗa sababbi daga hanyoyin bayanai da ake da su, tare da bin diddigin tazarar farashi mai laʼakari da lokaci a kan blockchain. Sabis ɗin Poster yana shigar da ƙima kai tsaye daga majiyoyi kamar Chainlink, Pyth ko REST APIs, kuma an tabbatar da ƙaʼidar ta hanyar lissafi a cikin Rocq prover.",
+  },
+  windmill: {
+    description: "Kasuwar musaya a kan blockchain bisa gwanjo, inda keeper bots ke daidaita oda bisa lanƙwasar farashi mai sauyawa.",
+    about: "Maimakon littafin oda na tsakiya, Windmill yana adana odar saye da sayarwa a kan blockchain, kuma yana barin keepers masu cin gashin kansu su daidaita su yayin da lanƙwasar farashin gwanjon Dutch ke sauyawa. Keepers suna samun lada kan daidaitawa, kuma dukkan biyan kuɗi yana faruwa a kan blockchain a lokaci guda ba tare da rabuwa ba.",
+  },
+  maelstrom: { description: "Ƙaʼidar samar da kuɗi (liquidity) mara cibiya ga tokens na ERC-20, tare da lanƙwasar farashin saye da sayarwa da za a iya daidaitawa." },
+  "hammer-auction-house": { description: "Dandalin gwanjo mara cibiya mai tallafa wa gwanjon English, Dutch, all-pay da Vickrey don NFTs da tokens." },
+  hodlcoin: {
+    description: "Taskokin staking masu daidaita kansu, waɗanda aka tabbatar ta hanyar lissafi cewa farashinsu koyaushe yana hauhawa.",
+    about: "Kowa zai iya ƙirƙirar taskar staking ta hodlCoin don token na ERC-20. Kuɗaɗen fitar da staking suna ba da lada ga waɗanda suka ƙirƙiri taskar da masu staking na dogon lokaci, kuma akwai nauʼoʼi na EVM chains da Ergo.",
+  },
+  karma: { description: "Wuraren hasashe mara cibiya tare da oracles na cikin gida." },
+  fairfund: { description: "Tallafin kuɗi da alʼumma ke tafiyarwa: ƙaddamar da taskoki, saka kuɗi, jefa ƙuriʼa kan shawarwari, da rarraba kuɗi a fili." },
+  bountiful: { description: "Tallafa wa haɓaka manhaja ta hanyar gasa a fili: ana sakin ladan bounty ne kawai idan aka warware matsala ta hanyar da za a iya tabbatarwa." },
+  raindrop: { description: "Dandalin rarraba tokens mara cibiya don airdrops da karɓar tokens." },
+  clowder: { description: "Ƙirƙira da sarrafa Contribution Accounting Tokens (CATs) da ke bin diddigin gudummawar da aka bayar a cikin ƙungiyoyi mara cibiya." },
+  xops: {
+    description: "Injin tura daraja da aka gina cikin CI/CD, wanda ke zuwa a matsayin GitHub Action: PRs da aka haɗa suna zama biyan kuɗi da aka sanya wa hannu a kan blockchain.",
+    about: "Wani abu da ya faru a maʼajiya, kamar haɗa pull request, yana samar da niyyar biyan kuɗi; mutum ya sanya mata hannu, workflow ɗin ya kammala ta a kan blockchain, sannan ya mayar da rasit. Yana aiki a cikin CI ɗinka, baya buƙatar sabar da aikin ke gudanarwa, kuma a asali yana aiki a yanayin gwaji mai aminci (dry-run).",
+  },
+  walletlink: { description: "Hanya kyauta, mara dogaro da SaaS, don haɗa frontends da walat na EVM, kuma madadin kai tsaye ga tsarin da ke amfani da WalletConnect." },
+  vouchme: { description: "Tsarin shaidar yabo bisa blockchain don gina suna a fili wanda za a iya tabbatarwa." },
+  treee: {
+    description: "Rubuta bayanan dashen bishiyoyi, mayar da su NFTs, da bincika shirye-shiryen kore da ke kusa a kan taswira.",
+    about: "Manhajar wayar hannu ta Treee da kwangilolin Solidity suna samar da tabbatar da bishiyoyin da aka dasa a kan blockchain, sarrafa ƙungiyoyi da bayar da NFTs, domin bin diddigin kiyaye muhalli a fili kuma cikin tsari da za a iya bincika.",
+  },
+  plaza: { description: "Cibiyar haɗin kai a kan blockchain wadda taswira ce ginshiƙinta, don ƙirƙira da bayar da gudummawa ga ayyukan tasiri da aka danganta da wurare." },
+  "stable-viewpoints": { description: "Wallafa mai zaman kanta mai ɗauke da makaloli masu zurfin bincike kan yadda fasaha za ta iya kawo daidaito a duniya." },
   scavenger: { description: "Automated theorem prover na first-order logic bisa conflict resolution calculus." },
   skeptik: { description: "Algorithms don matsa hujjojin lissafi (formal proofs) da SAT/SMT solvers da automated theorem provers ke samarwa." },
   sensala: { description: "Tsarin dynamic semantics don sarrafa harshen ɗan adam ta kwamfuta (NLP)." },

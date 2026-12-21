@@ -7,12 +7,14 @@ import PageWrapper from '@/components/PageWrapper';
 import {
   CONTACT_EMAIL,
   CONTACT_MAILTO,
+  DJED_URL,
   GSOC_APPLY_URL,
   GSOC_URL,
   PARTNER_MAILTO,
+  STABILITY_NEXUS_URL,
 } from '@/config/links';
 import { SITE_URL } from '@/config/site';
-import { AOSSIE_DISCORD_INVITE } from '@/lib/projectsData';
+import { AOSSIE_DISCORD_INVITE, ORGANIZATION_GITHUB, getAllProjects, getOrganization } from '@/lib/projectsData';
 import { messages, renderWithIntl } from './test-utils/render';
 import { MockIntersectionObserver } from './test-utils/browser';
 import { holdDynamicImports } from './test-utils/dynamic';
@@ -166,7 +168,7 @@ describe('About page', () => {
     expect(document.querySelector('.text-\\[7\\.5rem\\]')).toHaveTextContent('2017');
   });
 
-  it('presents each sponsor and partner with its role and links', () => {
+  it('presents each sponsor and partner with its role, links and project count', () => {
     renderWithIntl(<AboutPage />, { path: '/about' });
     const card = (name: string) => screen.getByRole('heading', { level: 3, name }).closest('li')!;
 
@@ -176,6 +178,19 @@ describe('About page', () => {
     expect(within(gsoc).getAllByRole('img', { name: 'Google Summer of Code' })).toHaveLength(2);
     expect(within(gsoc).getByRole('link', { name: new RegExp(t.partnerWebsite) })).toHaveAttribute('href', GSOC_URL);
     expect(within(gsoc).queryByRole('link', { name: /GitHub/ })).toBeNull();
+
+    for (const [name, website] of [
+      ['Stability Nexus', STABILITY_NEXUS_URL],
+      ['Djed Alliance', DJED_URL],
+    ] as const) {
+      const partner = card(name);
+      const count = getAllProjects().filter((p) => getOrganization(p) === name).length;
+      expect(within(partner).getByText(`${count} projects in its repositories`)).toBeInTheDocument();
+      expect(within(partner).queryByText(/^Since/)).toBeNull();
+      expect(within(partner).getAllByRole('img')).toHaveLength(1);
+      expect(within(partner).getByRole('link', { name: new RegExp(t.partnerWebsite) })).toHaveAttribute('href', website);
+      expect(within(partner).getByRole('link', { name: /GitHub/ })).toHaveAttribute('href', ORGANIZATION_GITHUB[name]);
+    }
   });
 
   it('explains how organizations can get involved', () => {

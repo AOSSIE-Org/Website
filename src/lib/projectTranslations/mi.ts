@@ -53,6 +53,9 @@ const mi: Record<string, ProjectText> = {
     description: "He papa ā-kaihoko, ā-ipu, e rere katoa ana i tōu ake pūrere, e huri ana i ngā PDF marautanga hei rauemi whakareri whakamātautau.",
     about: "Ka hauhake, ka whakarōpū, ka hanga hoki a LibrEd i ngā rauemi ako mai i ngā PDF marautanga mata, mā ngā LLM ā-rohe e rere ana mā Ollama. Ka tukatukahia katoatia i tō mīhini, kāore he API o waho, kāore he whakawhirinaki ki te kapua, ā, ka rere te pūnaha katoa mā Docker Compose.",
   },
+  minichain: {
+    description: "He blockchain iti mō te mātauranga, te rangahau me te auahatanga.",
+  },
   "mind-the-word": {
     description: "He toronga pūtirotiro e āwhina ana i a koe ki te ako i tētahi reo hou mā te whakamāori i ētahi kupu ruarua i ia whārangi ka torona e koe.",
     about: "I te mea he ruarua noa ngā kupu ka whakamāoritia i ia whārangi, he māmā te mārama ki ō rātou tikanga mai i te horopaki, nō reira ka mau māori ngā kupu hou i a koe e tirotiro ana i tō reo taketake.",
@@ -62,6 +65,29 @@ const mi: Record<string, ProjectText> = {
   },
   "aossie-scholar": {
     description: "He toronga Chrome e tātai ana i ngā ine whakatutukitanga mō ngā kairangahau mai i tō rātou kōtaha Google Scholar.",
+  },
+  djed: {
+    description: "He kawa stablecoin motuhake, kua manatokohia ōkawatia, e tautokohia ana e te moni crypto.",
+    about: "Ka mau a Djed i te uara o tētahi stablecoin mā te hoahoa moni-rua: he StableCoin e whai ana i tētahi utu whāinga, me tētahi ReserveCoin e tautoko ana, e ngongo ana hoki i te hurihuri o te utu. Ka tiakina e te Djed Alliance ngā kirimana Solidity, ngā papatohu tukutuku, me ngā kirimana oracle me te kaituku i waho i te mekameka e whāngai ana i ngā utu ki runga i te mekameka.",
+  },
+  stablepay: {
+    description: "He widget tukuiho katoa, e rere ana i te taha kiritaki anake, hei whakaae i ngā utunga moni crypto me te stablecoin.",
+    about: "Ina whakauruhia ki tētahi paetukutuku, ka kōrero tōtika te widget StablePay ki ngā kirimana atamai, kāore he tūmau takawaenga. Ka taea e ngā kiritaki te utu ki te moni crypto taketake o tētahi mekameka, ki ngā stablecoin rānei e tautokohia ana e taua moni, me te huri aunoa i waenga i ngā mea e rua. Ka whakaatu tētahi papatohu kaihokohoko i ngā utunga kua tae mai.",
+  },
+  gluon: {
+    description: "He kawa stablecoin motuhake e tautokohia ana e te moni crypto, e wehe ana i ngā rawa rahui hei tohu pūmau, hei tohu hurihuri hoki.",
+    about: "I whakaaweawehia e te ahupūngao karihi, ka wehea e Gluon tētahi rawa rahui o nāianei hei “neutron” pūmau me tētahi “proton” hurihuri mā te whakawehe karihi, ā, ka hanumi anō mā te whakakotahi karihi. He whakatinanatanga ōna i ngā mekameka EVM, i Ergo, i Solana hoki, me tētahi SDK me tētahi whakaōkawatanga i te kaiwhakamatau Rocq (Coq).",
+  },
+  fate: {
+    description: "Ngā puna matapae tukuiho, mutunga-kore, e hoko ai, e hoko atu ai ngā kaiwhakamahi i ngā bullCoin me ngā bearCoin.",
+    about: "Ka whakakapia e Fate ngā pukapuka tono ki tētahi hoahoa pātaka-rua, kia taea ai e ngā kaiwhakamahi te matapae i ngā ia utu i tētahi mākete e tuwhera tonu ana, kāore he rā pau. Ka rere i ngā mekameka EVM, i Sui, i Solana hoki, me ngā whāngai utu nō ngā kaiwhakarato oracle maha.",
+  },
+  tectonic: {
+    description: "He kawa stablecoin mō ngā mekameka EVM, me tētahi atanga tukutuku hei tūhura i ngā whakatakotoranga, i ngā EquityCoin, hei whakaoho hoki i ngā hokonga anō.",
+  },
+  chainvoice: {
+    description: "He papa nama tukuiho hei hanga, hei whakahaere, hei utu hoki i ngā nama kāore e taea te raweke, i runga i te mekameka.",
+    about: "Ka whakamahi a Chainvoice i ngā kirimana atamai e hāngai ana ki te EVM hei whakaaunoa i ngā rerenga utu nama, hei whakaiti hoki i te whakawhirinaki ki ngā takawaenga. Ka taea e ngā kaiwhakamahi te hanga nama, te whakahaere utunga me te aroturuki i te hītori tauwhitinga i runga i te mārama.",
   },
   zplit: {
     description: "He taupānga pūkoro matatapu-tuatahi hei tohatoha i ngā whakapaunga a te rōpū, ka mahi tuimotu-kore, ā, ka tukutahi hoa-ki-te-hoa.",
@@ -113,6 +139,14 @@ const mi: Record<string, ProjectText> = {
   "open-verifiable-llm": {
     description: "Ngā LLM tuwhera katoa, he tuwhera ngā taumaha me ngā raraunga, ka taea te manatoko motuhake tō rātou whakangungu, ā, ka rere ā-rohe.",
   },
+  "identity-tokens": {
+    description: "Ngā tohu tuakiri ā-NFT, nāu anō i tuku, ka taea e te tangata te whakaū, e hanga ana i tētahi tukutuku whakawhirinaki i runga i te mekameka.",
+    about: "Whakaarohia he uruwhenua nāu anō i tuku ki a koe, kāore he kāwanatanga, he whare, he takawaenga rānei e hiahiatia ana. Ka taea e ngā tohu tuakiri te kawe raraunga-meta kōwhiringa, ā, ka taea e ētahi atu kaipupuri tohu te whakamana i runga i te mekameka.",
+  },
+  tnt: {
+    description: "Trust Network Tokens: he anga ERC-721 kāore e taea te whakawhiti, hei tuku, hei tango hoki i ngā tohu whakawhirinaki ka taea te manatoko.",
+    about: "Ka whakatakoto ngā whakahaere i tō rātou ake kirimana TNT mā tētahi wheketere, ka tuku tohu ki ngā kaiwhakamahi, ka tango pea, ā, ka pupuri i tētahi rēhita o ngā hononga whakawhirinaki ka taea te manatoko i runga i te mekameka.",
+  },
   "agora-blockchain": {
     description: "Ngā pōtitanga kāore e taea te raweke, e kawe ana i ngā hātepe pōti a Agora ki runga i te mekameka.",
     about: "Ka kawea e Agora Blockchain ngā hātepe tatau pōti pērā i a Borda, IRV me Oklahoma ki ngā kirimana atamai, kia kore ai e taea e ngā kaiwhakahaere, e ngā kaiwhakaeke, e te tangata rānei whai urunga ki te pātengi raraunga te whakarerekē i ngā pepa pōti.",
@@ -157,6 +191,63 @@ const mi: Record<string, ProjectText> = {
   },
   "idb-backup": {
     description: "He puna pūmanawa TypeScript māmā hei tārua, hei whakahoki hoki i ngā pātengi raraunga IndexedDB hei JSON e pupuri ana i ngā momo.",
+  },
+  bene: {
+    description: "He kawa kohi pūtea kāore e hiahiatia te whakawhirinaki: ka whiwhi noa ngā kaupapa i ngā pūtea mēnā ka tutuki tō rātou whāinga, ā, ka whiwhi ngā kaituku pūtea i ngā tohu Proof-of-Funding.",
+    about: "Ka hanga ngā kaipupuri kaupapa i tētahi pātaka pūtea me tētahi reiti whakawhiti, tētahi whāinga pūtea iti rawa me tētahi rā mutunga. Ka whiwhi ngā kaituku pūtea i ngā tohu proof-of-funding; ki te kore e tutuki te whāinga i te wā, ka taea e rātou te tiki anō i ō rātou moni. Ka rere a Bene i ngā mekameka EVM, i Ergo hoki, me tētahi atanga e rere katoa ana i te taha kiritaki.",
+  },
+  "orb-oracle": {
+    description: "Ngā oracle tukuiho: tirotirohia ngā whāngai raraunga, tukuna he uara, whakatakotoria hoki ngā oracle taketake, hanumi rānei i runga i te mekameka.",
+    about: "Ka āhei a Orb Oracle i te tangata ki te whakarewa i ngā oracle taketake e tautokohia ana e te mana whakahaere, ki te hanga rānei i ētahi hou mai i ngā whāngai o nāianei, me ngā wāhanga utu kua whakataumahatia ki te wā, e aroturukitia ana i runga i te mekameka. Ka whakaaunoatia e te ratonga Poster te tuku uara mai i ngā puna pērā i a Chainlink, Pyth, ngā REST API rānei, ā, kua whakaōkawatia te kawa i te kaiwhakamatau Rocq.",
+  },
+  windmill: {
+    description: "He whakawhitinga ā-mākete hokohoko i runga i te mekameka, e whakahāngaitia ai ngā tono e ngā bot kaitiaki i runga i ngā ānau utu hurihuri.",
+    about: "Kāore he pukapuka tono matua, engari ka penapenatia e Windmill ngā tono hoko me ngā tono hoko atu i runga i te mekameka, ā, ka tukua ngā kaitiaki motuhake ki te whakahāngai i a rātou i te wā e huri ana ngā ānau utu Dutch-auction. Ka whiwhi ngā kaitiaki i ngā utu whakahāngai, ā, ka oti ā-ngota katoa ngā whakataunga i runga i te mekameka.",
+  },
+  maelstrom: {
+    description: "He kawa liquidity tukuiho mō ngā tohu ERC-20, me ngā ānau utu hoko, hoko atu hoki ka taea te whakarite.",
+  },
+  "hammer-auction-house": {
+    description: "He papa mākete hokohoko tukuiho e tautoko ana i ngā mākete English, Dutch, all-pay me Vickrey mō ngā NFT me ngā tohu.",
+  },
+  hodlcoin: {
+    description: "Ngā pātaka staking whakapūmau-ā-whaiaro, kua whakamatauria ā-pāngarau ka piki tonu tō rātou utu.",
+    about: "Ka taea e te tangata te hanga i tētahi pātaka staking hodlCoin mō tētahi tohu ERC-20. Ka whakawhiwhia e ngā utu unstaking ngā kaihanga pātaka me ngā kaistaking wā-roa, ā, he whakatinanatanga mō ngā mekameka EVM me Ergo.",
+  },
+  karma: {
+    description: "Ngā puna matapae tukuiho me ngā oracle ā-roto.",
+  },
+  fairfund: {
+    description: "He tuku pūtea nā te hapori e ārahi: whakatakotoria he pātaka, whakatakotoria he pūtea, pōti ki ngā tono, ā, tohatohaina ngā pūtea i runga i te mārama.",
+  },
+  bountiful: {
+    description: "Tukuna he pūtea ki te whakawhanaketanga mā te whakataetae tuwhera: ka tukuna noa ngā utu paremata ina ka taea te manatoko kua ea tētahi raru.",
+  },
+  raindrop: {
+    description: "He papa tohatoha tohu tukuiho mō ngā airdrop me ngā kerēme tohu.",
+  },
+  clowder: {
+    description: "Hangaia, whakahaeretia hoki ngā Contribution Accounting Tokens (CAT) e aroturuki ana i ngā koha uara i roto i ngā whakahaere tukuiho.",
+  },
+  xops: {
+    description: "He pūkaha whakawhiti uara taketake ki te CI/CD, ka tukuna hei GitHub Action: ka huri ngā PR kua hanumitia hei utunga kua hainatia, i runga i te mekameka.",
+    about: "Ka whakaputa tētahi takahanga pūranga, pērā i tētahi pull request kua hanumitia, i tētahi whakaaro utu; ka hainatia e tētahi tangata, ka whakataua e te rerenga mahi i runga i te mekameka, ā, ka whakairia he rīhiti. Ka rere i tōu ake CI, kāore he tūmau e whakahaerehia ana e te kaupapa, ā, ko te aratau whakamātau-anake haumaru te taunoa.",
+  },
+  walletlink: {
+    description: "He huarahi kore utu, motuhake i te SaaS, hei hono i ngā atanga mua ki ngā pūkoro moni EVM, hei whakakapi tōtika hoki mō ngā tūāpapa e whakamahi ana i a WalletConnect.",
+  },
+  vouchme: {
+    description: "He pūnaha taunakitanga i runga i te blockchain hei hanga ingoa pai mārama, ka taea te manatoko.",
+  },
+  treee: {
+    description: "Tuhia ngā whakatōnga rākau, hangaia hei NFT, ā, tūhuratia ngā kaupapa kākāriki tata i runga i te mahere.",
+    about: "Ka tukuna e te taupānga pūkoro me ngā kirimana Solidity a Treee te manatoko i runga i te mekameka o ngā rākau kua whakatōngia, te whakahaere whakahaere me te tuku NFT, mō te aroturuki toitūtanga mārama, ka taea te arotake.",
+  },
+  plaza: {
+    description: "He pokapū ruruku i runga i te mekameka, ko te mahere te tuatahi, hei hanga, hei whai wāhi hoki ki ngā kaupapa pānga kua herea ki tētahi wāhi.",
+  },
+  "stable-viewpoints": {
+    description: "He whakaputanga motuhake me ngā tuhinga kua āta rangahaua mō te āhua e taea ai e te hangarau te kawe pūmautanga ki te ao.",
   },
   scavenger: {
     description: "He kaiwhakamatau ariā aunoa mō te arorau raupapa-tuatahi, e ahu mai ana i te tātai whakatau taupatupatu (conflict resolution calculus).",

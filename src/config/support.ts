@@ -1,4 +1,4 @@
-import { GSOC_URL } from './links';
+import { GSOC_URL, STABILITY_NEXUS_URL } from './links';
 
 /** The localized page that explains how to support AOSSIE, linked from the footer. */
 export const SUPPORT_PAGE = { path: '/support' } as const;
@@ -9,4 +9,5 @@ export const SUPPORT_PAGE = { path: '/support' } as const;
  */
 export const SUPPORTERS: { name: string; link: string }[] = [
   { name: 'Google Summer of Code', link: GSOC_URL },
+  { name: 'Stability Nexus', link: STABILITY_NEXUS_URL },
 ];

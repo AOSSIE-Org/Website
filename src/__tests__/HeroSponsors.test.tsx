@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import Hero from '@/components/Hero';
 import HubDiagram3D from '@/components/HubDiagram3D';
 import Sponsors from '@/components/Sponsors';
-import { COMMUNITY_MAILTO, GSOC_URL, PARTNER_MAILTO, SOCIAL_LINKS } from '@/config/links';
+import { COMMUNITY_MAILTO, GSOC_URL, PARTNER_MAILTO, SOCIAL_LINKS, STABILITY_NEXUS_URL } from '@/config/links';
 import { messages, renderWithIntl } from './test-utils/render';
 import { holdDynamicImports } from './test-utils/dynamic';
 
@@ -61,11 +61,11 @@ describe('HubDiagram3D', () => {
     const { container } = render(<HubDiagram3D />);
     expect(satelliteImages(container)).toEqual([
       '/brand/project_svgs/resonate_logo.svg',
-      '/brand/project_svgs/rein_logo.svg',
-      '/brand/project_svgs/carbonTracker_logo.svg',
-      '/brand/project_svgs/pictopy_logo.svg',
-      '/brand/project_svgs/ogh_logo.svg',
-      '/brand/project_svgs/zplit_logo.svg',
+      '/brand/project_svgs/djed_alliance.svg',
+      '/brand/project_svgs/tnt_logo.svg',
+      '/brand/project_svgs/stablepay_logo.svg',
+      '/brand/project_svgs/fate_logo.svg',
+      '/brand/project_svgs/stability_nexus.svg',
     ]);
     const images = container.querySelectorAll('image');
     expect(images[6]).toHaveAttribute('href', '/brand/icons/aossie_logo.svg');
@@ -92,7 +92,7 @@ describe('HubDiagram3D', () => {
     );
     const stops = (id: string) => [...container.querySelectorAll(`#${id} stop`)].map((s) => s.getAttribute('stop-color'));
     expect(stops('rimGrad1')).toEqual(['#428AFB', '#1D4ED8']);
-    expect(stops('rimGrad2')).toEqual(['#E47CDF', '#7366FF']);
+    expect(stops('rimGrad2')).toEqual(['#F7941D', '#D27728']);
     expect(satelliteImages(container).slice(0, 2)).toEqual(['/brand/project_svgs/pictopy_logo.svg', '/elsewhere/unknown.svg']);
     expect(container.querySelectorAll('image')[6]).toHaveAttribute('href', '/custom.svg');
   });
@@ -114,6 +114,11 @@ describe('Sponsors', () => {
       '/brand/icons/gsoc_full_logo.svg',
     ]);
     expect(gsocLogos[0]).toHaveClass('dark:hidden');
+
+    const nexus = screen.getByRole('link', { name: 'Visit Stability Nexus (opens in a new tab)' });
+    expect(nexus).toHaveAttribute('href', STABILITY_NEXUS_URL);
+    expect(nexus.querySelectorAll('img')).toHaveLength(1);
+    expect(nexus.querySelector('img')).not.toHaveClass('dark:hidden');
   });
 
   it('invites organizations to partner, in the page language', () => {
@@ -122,6 +127,6 @@ describe('Sponsors', () => {
     expect(screen.getByRole('heading', { level: 3, name: hi.ctaTitle })).toBeInTheDocument();
     expect(screen.getByRole('link', { name: new RegExp(hi.ctaButton) })).toHaveAttribute('href', PARTNER_MAILTO);
     expect(screen.getByRole('link', { name: new RegExp(hi.ctaLearnMore) })).toHaveAttribute('href', '/hi/about#partners');
-    expect(within(screen.getByRole('list')).getAllByRole('listitem')).toHaveLength(1);
+    expect(within(screen.getByRole('list')).getAllByRole('listitem')).toHaveLength(2);
   });
 });
