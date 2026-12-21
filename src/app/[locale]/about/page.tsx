@@ -4,8 +4,7 @@ import React, { useEffect, useRef, useState, type ReactNode } from "react";
 import PageWrapper from "@/components/PageWrapper";
 import { motion, AnimatePresence } from "framer-motion";
 import { useTranslations } from "next-intl";
-import { getAllProjects, getOrganization, ORGANIZATION_GITHUB, type Organization } from "@/lib/projectsData";
-import { CONTACT_EMAIL, CONTACT_MAILTO, DJED_URL, GSOC_URL, PARTNER_MAILTO, STABILITY_NEXUS_URL } from "@/config/links";
+import { CONTACT_EMAIL, CONTACT_MAILTO, GSOC_URL, PARTNER_MAILTO } from "@/config/links";
 
 const EASE = [0.16, 1, 0.3, 1] as const;
 
@@ -297,14 +296,11 @@ function Journey() {
 interface Supporter {
   name: string;
   /** Translation keys under AboutPage: `${key}Role` and `${key}Desc`. */
-  key: "gsoc" | "stability" | "djed";
+  key: "gsoc";
   logo: string;
   /** Variant for dark mode, for logos whose wordmark is dark. */
   logoDark?: string;
   website: string;
-  github?: string;
-  /** Partner organization whose repositories hold AOSSIE projects, used for the project count. */
-  organization?: Organization;
   since?: string;
 }
 
@@ -317,29 +313,12 @@ const SUPPORTERS: Supporter[] = [
     website: GSOC_URL,
     since: "2016",
   },
-  {
-    name: "Stability Nexus",
-    key: "stability",
-    logo: "/brand/icons/stability_nexus_full_logo.svg",
-    website: STABILITY_NEXUS_URL,
-    github: ORGANIZATION_GITHUB["Stability Nexus"],
-    organization: "Stability Nexus",
-  },
-  {
-    name: "Djed Alliance",
-    key: "djed",
-    logo: "/brand/project_svgs/djed_alliance_logo.svg",
-    website: DJED_URL,
-    github: ORGANIZATION_GITHUB["Djed Alliance"],
-    organization: "Djed Alliance",
-  },
 ];
 
 const supportIcon = { ...pillarIcon, width: 20, height: 20 };
 
 function Partners() {
   const t = useTranslations("AboutPage");
-  const projectCount = (org: Organization) => getAllProjects().filter((p) => getOrganization(p) === org).length;
 
   const ways: { title: string; description: string; icon: ReactNode }[] = [
     {
@@ -379,78 +358,59 @@ function Partners() {
       <SectionHeading title={t("partnersTitle")} subtitle={t("partnersSubtitle")} />
 
       <ul className="flex flex-col gap-4 sm:gap-5">
-        {SUPPORTERS.map((supporter, i) => {
-          const count = supporter.organization ? projectCount(supporter.organization) : 0;
-          return (
-            <motion.li
-              key={supporter.name}
-              {...reveal}
-              transition={{ ...reveal.transition, delay: i * 0.08 }}
-              className="group grid grid-cols-1 md:grid-cols-12 overflow-hidden rounded-3xl border border-border bg-card shadow-card transition-colors hover:border-foreground/20"
-            >
-              <div className="md:col-span-4 flex items-center justify-center border-b md:border-b-0 md:border-r border-border bg-background px-8 py-10">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
+        {SUPPORTERS.map((supporter, i) => (
+          <motion.li
+            key={supporter.name}
+            {...reveal}
+            transition={{ ...reveal.transition, delay: i * 0.08 }}
+            className="group grid grid-cols-1 md:grid-cols-12 overflow-hidden rounded-3xl border border-border bg-card shadow-card transition-colors hover:border-foreground/20"
+          >
+            <div className="md:col-span-4 flex items-center justify-center border-b md:border-b-0 md:border-r border-border bg-background px-8 py-10">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={supporter.logo}
+                alt={supporter.name}
+                loading="lazy"
+                className={`h-16 sm:h-20 w-auto max-w-[240px] object-contain transition-transform duration-500 ease-out group-hover:scale-[1.04] ${supporter.logoDark ? "dark:hidden" : ""}`}
+              />
+              {supporter.logoDark && (
+                // eslint-disable-next-line @next/next/no-img-element
                 <img
-                  src={supporter.logo}
+                  src={supporter.logoDark}
                   alt={supporter.name}
                   loading="lazy"
-                  className={`h-16 sm:h-20 w-auto max-w-[240px] object-contain transition-transform duration-500 ease-out group-hover:scale-[1.04] ${supporter.logoDark ? "dark:hidden" : ""}`}
+                  className="hidden dark:block h-16 sm:h-20 w-auto max-w-[240px] object-contain transition-transform duration-500 ease-out group-hover:scale-[1.04]"
                 />
-                {supporter.logoDark && (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img
-                    src={supporter.logoDark}
-                    alt={supporter.name}
-                    loading="lazy"
-                    className="hidden dark:block h-16 sm:h-20 w-auto max-w-[240px] object-contain transition-transform duration-500 ease-out group-hover:scale-[1.04]"
-                  />
+              )}
+            </div>
+
+            <div className="md:col-span-8 flex flex-col gap-4 p-6 sm:p-8">
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="rounded-full border border-heading-highlight/40 bg-heading-highlight/10 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-foreground">
+                  {t(`${supporter.key}Role`)}
+                </span>
+                {supporter.since && (
+                  <span className="rounded-full border border-border px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-foreground-muted">
+                    {t("partnerSince", { year: supporter.since })}
+                  </span>
                 )}
               </div>
-
-              <div className="md:col-span-8 flex flex-col gap-4 p-6 sm:p-8">
-                <div className="flex flex-wrap items-center gap-2">
-                  <span className="rounded-full border border-heading-highlight/40 bg-heading-highlight/10 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-foreground">
-                    {t(`${supporter.key}Role`)}
-                  </span>
-                  {supporter.since && (
-                    <span className="rounded-full border border-border px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-foreground-muted">
-                      {t("partnerSince", { year: supporter.since })}
-                    </span>
-                  )}
-                  {count > 0 && (
-                    <span className="rounded-full border border-border px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-foreground-muted">
-                      {t("partnerProjects", { count })}
-                    </span>
-                  )}
-                </div>
-                <h3 className="text-xl sm:text-2xl font-semibold tracking-tight text-foreground">{supporter.name}</h3>
-                <p className="text-sm sm:text-base leading-relaxed text-foreground-secondary">{t(`${supporter.key}Desc`)}</p>
-                <div className="mt-auto flex flex-wrap items-center gap-x-5 gap-y-2 pt-2 text-sm font-semibold">
-                  <a
-                    href={supporter.website}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 text-foreground hover:opacity-80 transition-opacity"
-                  >
-                    <span>{t("partnerWebsite")}</span>
-                    <span aria-hidden className="text-[10px]">↗</span>
-                  </a>
-                  {supporter.github && (
-                    <a
-                      href={supporter.github}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 text-foreground-secondary hover:text-foreground transition-colors"
-                    >
-                      <span>GitHub</span>
-                      <span aria-hidden className="text-[10px]">↗</span>
-                    </a>
-                  )}
-                </div>
+              <h3 className="text-xl sm:text-2xl font-semibold tracking-tight text-foreground">{supporter.name}</h3>
+              <p className="text-sm sm:text-base leading-relaxed text-foreground-secondary">{t(`${supporter.key}Desc`)}</p>
+              <div className="mt-auto flex flex-wrap items-center gap-x-5 gap-y-2 pt-2 text-sm font-semibold">
+                <a
+                  href={supporter.website}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 text-foreground hover:opacity-80 transition-opacity"
+                >
+                  <span>{t("partnerWebsite")}</span>
+                  <span aria-hidden className="text-[10px]">↗</span>
+                </a>
               </div>
-            </motion.li>
-          );
-        })}
+            </div>
+          </motion.li>
+        ))}
       </ul>
 
       {/* How organizations can get involved */}

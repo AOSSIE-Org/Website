@@ -53,9 +53,6 @@ const fr: Record<string, ProjectText> = {
     description: "Une plateforme entièrement locale, conteneurisée et pilotée par des agents, qui transforme des programmes d'examen au format PDF en supports de révision.",
     about: "LibrEd extrait, classe et génère des supports d'étude à partir de programmes bruts au format PDF, grâce à des LLM locaux exécutés via Ollama. Tout le traitement a lieu sur votre machine, sans API externe ni dépendance au cloud, et l'ensemble du système s'exécute avec Docker Compose.",
   },
-  minichain: {
-    description: "Une blockchain minimaliste pour l'enseignement, la recherche et l'innovation.",
-  },
   "mind-the-word": {
     description: "Une extension de navigateur qui vous aide à apprendre une nouvelle langue en traduisant quelques mots de chaque page que vous visitez.",
     about: "Comme seuls quelques mots par page sont traduits, leur sens se devine facilement grâce au contexte : vous enrichissez ainsi naturellement votre vocabulaire tout en naviguant dans votre langue maternelle.",
@@ -65,29 +62,6 @@ const fr: Record<string, ProjectText> = {
   },
   "aossie-scholar": {
     description: "Une extension Chrome qui calcule des indicateurs de performance pour les chercheurs à partir de leur profil Google Scholar.",
-  },
-  djed: {
-    description: "Un protocole de stablecoin autonome, adossé à des cryptomonnaies et formellement vérifié.",
-    about: "Djed maintient l'arrimage d'un stablecoin grâce à une conception à deux jetons : un StableCoin qui suit un prix cible et un ReserveCoin qui le garantit et absorbe la volatilité. La Djed Alliance maintient les contrats Solidity, les tableaux de bord web, ainsi que les contrats d'oracle et le service hors chaîne qui publie les prix sur la chaîne.",
-  },
-  stablepay: {
-    description: "Un widget entièrement décentralisé, exécuté uniquement côté client, pour accepter des paiements en cryptomonnaies et en stablecoins.",
-    about: "Intégré à un site web, le widget StablePay communique directement avec les contrats intelligents, sans serveur intermédiaire. Les clients peuvent payer dans la cryptomonnaie native d'une chaîne ou dans des stablecoins adossés à celle-ci, avec une conversion automatique entre les deux. Un tableau de bord marchand affiche les paiements reçus.",
-  },
-  gluon: {
-    description: "Un protocole de stablecoin autonome adossé à des cryptomonnaies, qui scinde les réserves en jetons stables et en jetons volatils.",
-    about: "Inspiré de la physique nucléaire, Gluon scinde par fission un actif de réserve existant en un « neutron » stable et un « proton » volatil, puis les réunit par fusion. Il dispose d'implémentations sur les chaînes EVM, Ergo et Solana, d'un SDK et d'une formalisation dans l'assistant de preuve Rocq (Coq).",
-  },
-  fate: {
-    description: "Des pools de prédiction décentralisés et perpétuels, où les utilisateurs achètent et vendent des bullCoins et des bearCoins.",
-    about: "Fate remplace les carnets d'ordres par une conception à double coffre, afin que les utilisateurs puissent spéculer sur les tendances des prix sur un marché ouvert en permanence et sans échéance. Il fonctionne sur les chaînes EVM, Sui et Solana, avec des flux de prix provenant de plusieurs fournisseurs d'oracles.",
-  },
-  tectonic: {
-    description: "Un protocole de stablecoin pour les chaînes EVM, avec une interface web pour explorer les déploiements et les EquityCoins, et déclencher des rachats.",
-  },
-  chainvoice: {
-    description: "Une plateforme de facturation décentralisée pour créer, gérer et régler des factures infalsifiables sur la chaîne.",
-    about: "Chainvoice utilise des contrats intelligents compatibles EVM pour automatiser le paiement des factures et réduire le recours aux intermédiaires. Les utilisateurs peuvent créer des factures, gérer les paiements et suivre l'historique des transactions en toute transparence.",
   },
   zplit: {
     description: "Une application mobile respectueuse de la vie privée pour partager les dépenses de groupe, utilisable hors ligne avec synchronisation pair-à-pair.",
@@ -139,14 +113,6 @@ const fr: Record<string, ProjectText> = {
   "open-verifiable-llm": {
     description: "Des LLM entièrement ouverts (poids et données ouverts), dont l'entraînement peut être vérifié de manière indépendante et qui s'exécutent en local.",
   },
-  "identity-tokens": {
-    description: "Des jetons d'identité auto-émis, fondés sur des NFT, que chacun peut attester, pour bâtir un réseau de confiance sur la chaîne.",
-    about: "Imaginez un passeport que vous vous délivrez vous-même, sans gouvernement, institution ni intermédiaire. Les jetons d'identité peuvent contenir des métadonnées facultatives, et les autres détenteurs de jetons peuvent s'en porter garants sur la chaîne.",
-  },
-  tnt: {
-    description: "Trust Network Tokens : un framework ERC-721 de jetons non transférables pour émettre et révoquer des attestations de confiance vérifiables.",
-    about: "Les organisations déploient leur propre contrat TNT via une factory, émettent des jetons pour leurs utilisateurs, les révoquent si nécessaire et tiennent un registre des relations de confiance vérifiable sur la chaîne.",
-  },
   "agora-blockchain": {
     description: "Des élections infalsifiables qui portent les algorithmes de vote d'Agora sur la chaîne.",
     about: "Agora Blockchain transpose dans des contrats intelligents des algorithmes de dépouillement comme Borda, IRV et Oklahoma, afin que les bulletins ne puissent être modifiés ni par les administrateurs, ni par des attaquants, ni par quiconque a accès à la base de données.",
@@ -191,63 +157,6 @@ const fr: Record<string, ProjectText> = {
   },
   "idb-backup": {
     description: "Une bibliothèque TypeScript légère pour sauvegarder et restaurer des bases IndexedDB au format JSON en préservant les types.",
-  },
-  bene: {
-    description: "Un protocole de financement participatif sans tiers de confiance : les projets n'accèdent aux fonds que s'ils atteignent leur objectif, et les contributeurs reçoivent des jetons Proof-of-Funding.",
-    about: "Les porteurs de projet créent un coffre de financement avec un taux de change, un objectif minimal et une date limite. Les contributeurs reçoivent des jetons de preuve de financement ; si l'objectif n'est pas atteint à temps, ils peuvent récupérer leur argent. Bene fonctionne sur les chaînes EVM et sur Ergo, avec une interface entièrement côté client.",
-  },
-  "orb-oracle": {
-    description: "Des oracles décentralisés : parcourez les flux de données, soumettez des valeurs et déployez sur la chaîne des oracles de base ou composés.",
-    about: "Orb Oracle permet à chacun de lancer des oracles de base adossés à une gouvernance ou d'en composer de nouveaux à partir de flux existants, avec des intervalles de prix pondérés dans le temps suivis sur la chaîne. Le service Poster automatise la soumission de valeurs provenant de sources comme Chainlink, Pyth ou des API REST, et le protocole a été formalisé dans l'assistant de preuve Rocq.",
-  },
-  windmill: {
-    description: "Une plateforme d'échange sur la chaîne fondée sur des enchères, où des bots keepers apparient les ordres le long de courbes de prix dynamiques.",
-    about: "Au lieu d'un carnet d'ordres central, Windmill stocke les ordres d'achat et de vente sur la chaîne et laisse des keepers autonomes les apparier à mesure qu'évoluent les courbes de prix d'enchères hollandaises. Les keepers perçoivent des récompenses d'appariement, et tous les règlements s'effectuent de manière atomique sur la chaîne.",
-  },
-  maelstrom: {
-    description: "Un protocole de liquidité décentralisé pour les jetons ERC-20, avec des courbes de prix d'achat et de vente personnalisables.",
-  },
-  "hammer-auction-house": {
-    description: "Une plateforme d'enchères décentralisée prenant en charge les enchères anglaises, hollandaises, à paiement universel et de Vickrey pour les NFT et les jetons.",
-  },
-  hodlcoin: {
-    description: "Des coffres de staking autostabilisés dont le prix, mathématiquement démontré, ne peut qu'augmenter.",
-    about: "Chacun peut créer un coffre de staking hodlCoin pour un jeton ERC-20. Les frais de retrait récompensent les créateurs de coffres et les stakers de long terme, et il existe des implémentations pour les chaînes EVM et Ergo.",
-  },
-  karma: {
-    description: "Des pools de prédiction décentralisés dotés d'oracles internes.",
-  },
-  fairfund: {
-    description: "Un financement porté par la communauté : déployez des coffres, déposez des fonds, votez sur des propositions et distribuez les fonds en toute transparence.",
-  },
-  bountiful: {
-    description: "Financez le développement par la mise en concurrence ouverte : les primes ne sont versées que lorsqu'un problème est résolu de façon vérifiable.",
-  },
-  raindrop: {
-    description: "Une plateforme décentralisée de distribution de jetons pour les airdrops et les réclamations de jetons.",
-  },
-  clowder: {
-    description: "Créez et gérez des Contribution Accounting Tokens (CAT) qui comptabilisent les contributions au sein des organisations décentralisées.",
-  },
-  xops: {
-    description: "Un moteur de transfert de valeur natif CI/CD, fourni sous forme de GitHub Action : les PR fusionnées deviennent des paiements signés sur la chaîne.",
-    about: "Un événement du dépôt, comme la fusion d'une pull request, produit une intention de paiement ; une personne la signe, le workflow la règle sur la chaîne puis publie un reçu en retour. Il s'exécute dans votre propre CI, ne nécessite aucun serveur exploité par le projet et fonctionne par défaut en mode simulation, sans risque.",
-  },
-  walletlink: {
-    description: "Une solution gratuite et indépendante de tout SaaS pour connecter des frontends aux portefeuilles EVM, qui remplace directement les solutions basées sur WalletConnect.",
-  },
-  vouchme: {
-    description: "Un système de témoignages sur la blockchain pour bâtir une réputation transparente et vérifiable.",
-  },
-  treee: {
-    description: "Documentez vos plantations d'arbres, frappez-les en NFT et découvrez sur une carte les initiatives vertes près de chez vous.",
-    about: "L'application mobile et les contrats Solidity de Treee assurent la vérification sur la chaîne des arbres plantés, la gestion des organisations et l'émission de NFT, pour un suivi de la durabilité transparent et vérifiable.",
-  },
-  plaza: {
-    description: "Un espace de coordination sur la chaîne, centré sur la carte, pour créer des projets à impact ancrés dans un lieu et y contribuer.",
-  },
-  "stable-viewpoints": {
-    description: "Une publication indépendante proposant des articles rigoureusement documentés sur la façon dont la technologie peut apporter de la stabilité au monde.",
   },
   scavenger: {
     description: "Un démonstrateur automatique de théorèmes pour la logique du premier ordre, fondé sur le calcul de résolution de conflits.",

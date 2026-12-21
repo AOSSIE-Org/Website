@@ -27,11 +27,7 @@
   </a>
   &nbsp;
   <a href="https://discord.gg/hjUhu33uAn">
-    <img src="https://img.shields.io/discord/995968619034984528?style=flat&logo=discord&logoColor=white&label=Discord%20AOSSIE&labelColor=5865F2&color=57F287" alt="Discord AOSSIE"/>
-  </a>
-  &nbsp;
-  <a href="https://discord.gg/YzDKeEfWtS">
-    <img src="https://img.shields.io/discord/995968619034984528?style=flat&logo=discord&logoColor=white&label=Discord%20Stability%20Nexus&labelColor=5865F2&color=57F287" alt="Discord Stability Nexus"/>
+    <img src="https://img.shields.io/discord/1022871757289422898?style=flat&logo=discord&logoColor=white&label=Discord%20AOSSIE&labelColor=5865F2&color=57F287" alt="Discord AOSSIE"/>
   </a>
   &nbsp;
   <a href="https://www.linkedin.com/company/aossie/">
@@ -44,10 +40,6 @@
   &nbsp;
   <a href="https://scorecard.dev/viewer/?uri=github.com/AOSSIE-Org/Website">
     <img src="https://api.scorecard.dev/projects/github.com/AOSSIE-Org/Website/badge" alt="OpenSSF Scorecard Badge"/>
-  </a>
-  &nbsp;
-  <a href="https://www.youtube.com/@StabilityNexus">
-    <img src="https://img.shields.io/badge/Subscribe_to_Stability_Nexus-red?style=flat&logo=youtube&logoColor=white" alt="Subscribe to Stability Nexus"/>
   </a>
 </p>
 

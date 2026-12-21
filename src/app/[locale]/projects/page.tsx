@@ -6,15 +6,11 @@ import ProjectLogo from "@/components/ProjectLogo";
 import {
   getAllProjects,
   getLastActivity,
-  getOrganization,
   getProjectStars,
   getRepoStars,
   githubUrl,
-  ORGANIZATIONS,
-  ORGANIZATION_GITHUB,
   TOPICS,
   THEMES,
-  type Organization,
   type Project,
   type Topic,
   type Theme,
@@ -30,7 +26,6 @@ import { getProjectText } from "@/lib/projectTranslations";
 type Filter<T> = T | "All";
 
 interface Filters {
-  organization: Filter<Organization>;
   topic: Filter<Topic>;
   theme: Filter<Theme>;
 }
@@ -40,22 +35,15 @@ const SORT_KEYS = ["stars", "activity", "name", "repos"] as const;
 type SortKey = (typeof SORT_KEYS)[number];
 type SortDirection = "desc" | "asc";
 
-const GROUP_KEYS = ["none", "organization", "topic", "theme"] as const;
+const GROUP_KEYS = ["none", "topic", "theme"] as const;
 type GroupKey = (typeof GROUP_KEYS)[number];
 
-const DEFAULT_FILTERS: Filters = { organization: "All", topic: "All", theme: "All" };
-
-const ORGANIZATION_MARKS: Record<Organization, string> = {
-  AOSSIE: "/brand/icons/aossie_logomark.svg",
-  "Stability Nexus": "/brand/icons/stability.svg",
-  "Djed Alliance": "/brand/project_svgs/djed_alliance_logo.svg",
-};
+const DEFAULT_FILTERS: Filters = { topic: "All", theme: "All" };
 
 interface RankedProject {
   project: Project;
   /** Description and overview in the current locale. */
   text: { description: string; about?: string };
-  organization: Organization;
   stars: number;
   lastActivity: string;
 }
@@ -73,7 +61,6 @@ function matchesSearch({ project, text }: RankedProject, query: string) {
 function matchesFilters(item: RankedProject, filters: Filters, skip?: Dimension) {
   const { project } = item;
   return (
-    (skip === "organization" || filters.organization === "All" || item.organization === filters.organization) &&
     (skip === "topic" || filters.topic === "All" || project.topics.includes(filters.topic)) &&
     (skip === "theme" || filters.theme === "All" || project.themes.includes(filters.theme))
   );
@@ -142,7 +129,6 @@ export default function ProjectsPage() {
       getAllProjects().map((project) => ({
         project,
         text: getProjectText(project, locale),
-        organization: getOrganization(project),
         stars: getProjectStars(project),
         lastActivity: getLastActivity(project),
       })),
@@ -156,10 +142,6 @@ export default function ProjectsPage() {
   );
 
   // Per-chip counts apply every filter except the chip's own dimension
-  const organizationCounts = useMemo(
-    () => countBy(baseFiltered.filter((p) => matchesFilters(p, filters, "organization")), ORGANIZATIONS, (p, o) => p.organization === o),
-    [baseFiltered, filters]
-  );
   const topicCounts = useMemo(
     () => countBy(baseFiltered.filter((p) => matchesFilters(p, filters, "topic")), TOPICS, (p, tp) => p.project.topics.includes(tp)),
     [baseFiltered, filters]
@@ -182,15 +164,8 @@ export default function ProjectsPage() {
       const result = keys.map((k) => ({ id: k as string, label: label(k), items: visible.filter((p) => has(p, k)) }));
       return result;
     };
-    let result: { id: string; label: string; items: RankedProject[]; mark?: string; href?: string }[];
+    let result: { id: string; label: string; items: RankedProject[] }[];
     switch (groupBy) {
-      case "organization":
-        result = build(ORGANIZATIONS, (p, o) => p.organization === o, (o) => o).map((g) => ({
-          ...g,
-          mark: ORGANIZATION_MARKS[g.id as Organization],
-          href: ORGANIZATION_GITHUB[g.id as Organization],
-        }));
-        break;
       case "topic":
         result = [
           ...build(TOPICS, (p, tp) => p.project.topics.includes(tp), (tp) => tTopics(tp)),
@@ -234,7 +209,6 @@ export default function ProjectsPage() {
     repos: t("sortRepos"),
   };
   const groupLabels: Record<GroupKey, string> = {
-    organization: t("organizationsLabel"),
     topic: t("topicsLabel"),
     theme: t("themesLabel"),
     none: t("groupNone"),
@@ -305,14 +279,6 @@ export default function ProjectsPage() {
           </div>
 
           {/* Filters */}
-          <FilterRow
-            label={t("organizationsLabel")}
-            options={["All", ...ORGANIZATIONS]}
-            value={filters.organization}
-            onChange={setFilter("organization")}
-            counts={organizationCounts}
-            renderLabel={(v) => (v === "All" ? t("all") : v)}
-          />
           <FilterRow
             label={t("topicsLabel")}
             options={["All", ...TOPICS]}
@@ -415,9 +381,6 @@ export default function ProjectsPage() {
             key={`${groupBy}-${group.id}`}
             label={group.label}
             count={group.items.length}
-            mark={group.mark}
-            href={group.href}
-            hrefLabel={t("githubRepo")}
             collapsible={groupBy !== "none"}
             collapsed={collapsed.has(group.id)}
             onToggle={() => toggleGroup(group.id)}
@@ -661,9 +624,6 @@ function ToolbarSelect<T extends string>({ label, value, onChange, options }: To
 interface ProjectGroupProps {
   label: string;
   count: number;
-  mark?: string;
-  href?: string;
-  hrefLabel: string;
   collapsible: boolean;
   collapsed: boolean;
   onToggle: () => void;
@@ -671,7 +631,7 @@ interface ProjectGroupProps {
   children: React.ReactNode;
 }
 
-function ProjectGroup({ label, count, mark, href, hrefLabel, collapsible, collapsed, onToggle, toggleLabel, children }: ProjectGroupProps) {
+function ProjectGroup({ label, count, collapsible, collapsed, onToggle, toggleLabel, children }: ProjectGroupProps) {
   const contentId = useId();
 
   if (!collapsible) return <section>{children}</section>;
@@ -703,27 +663,12 @@ function ProjectGroup({ label, count, mark, href, hrefLabel, collapsible, collap
               <path d="m6 9 6 6 6-6" />
             </svg>
           </span>
-          {mark && (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img src={mark} alt="" className="h-7 w-7 shrink-0 object-contain" />
-          )}
           <h2 className="truncate text-xl sm:text-2xl font-semibold tracking-tight text-foreground">{label}</h2>
           <span className="shrink-0 px-2 py-0.5 rounded-md text-[11px] font-mono tabular-nums bg-background-muted text-foreground-muted">
             {count}
           </span>
         </button>
         <span aria-hidden className="h-px flex-1 bg-border" />
-        {href && (
-          <a
-            href={href}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="shrink-0 inline-flex items-center gap-1 text-xs font-semibold text-foreground-secondary hover:text-foreground transition-colors"
-          >
-            <span>{hrefLabel}</span>
-            <span aria-hidden className="text-[10px]">↗</span>
-          </a>
-        )}
       </div>
 
       <AnimatePresence initial={false}>
@@ -762,7 +707,7 @@ function ProjectCard({ item }: { item: RankedProject }) {
   const [expanded, setExpanded] = useState(false);
   const detailsId = useId();
 
-  const { project, organization, stars, text } = item;
+  const { project, stars, text } = item;
   const primaryRepo = project.repositories[0];
   const hasDetails = Boolean(text.about) || project.repositories.length > 1;
 
@@ -808,7 +753,6 @@ function ProjectCard({ item }: { item: RankedProject }) {
                 {project.name}
               </a>
             </h3>
-            <p className="text-[11px] font-medium text-foreground-muted">{organization}</p>
             <div className="flex flex-wrap items-center gap-1.5">
               {stars > 0 && (
                 <span

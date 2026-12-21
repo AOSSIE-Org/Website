@@ -53,9 +53,6 @@ const sw: Record<string, ProjectText> = {
     description: "Jukwaa linalofanya kazi kikamilifu kwenye kifaa chako, ndani ya kontena na linaloendeshwa na mawakala wa AI, linalogeuza PDF za mitaala kuwa nyenzo za kujiandaa na mitihani.",
     about: "LibrEd huchota, huainisha na kutengeneza nyenzo za kujifunzia kutoka PDF ghafi za mitaala kwa kutumia LLM za ndani kupitia Ollama. Uchakataji wote hufanyika kwenye kompyuta yako bila API za nje wala kutegemea wingu, na mfumo mzima huendeshwa kupitia Docker Compose.",
   },
-  minichain: {
-    description: "Blockchain ndogo kwa ajili ya elimu, utafiti na ubunifu.",
-  },
   "mind-the-word": {
     description: "Kiendelezi cha kivinjari kinachokusaidia kujifunza lugha mpya kwa kutafsiri maneno machache kwenye kila ukurasa unaotembelea.",
     about: "Kwa kuwa ni maneno machache tu yanayotafsiriwa kwenye kila ukurasa, maana yake ni rahisi kuikisia kutokana na muktadha, hivyo msamiati hujifunzwa kwa kawaida unapovinjari kwa lugha yako ya asili.",
@@ -65,29 +62,6 @@ const sw: Record<string, ProjectText> = {
   },
   "aossie-scholar": {
     description: "Kiendelezi cha Chrome kinachokokotoa vipimo vya utendaji wa watafiti kutoka wasifu wao wa Google Scholar.",
-  },
-  djed: {
-    description: "Itifaki ya stablecoin inayojiendesha yenyewe, inayodhaminiwa na sarafu za kidijitali na iliyothibitishwa kihisabati.",
-    about: "Djed hudumisha thamani ya stablecoin kupitia muundo wa sarafu mbili: StableCoin inayofuata bei lengwa na ReserveCoin inayoidhamini na kubeba mabadiliko ya bei. Djed Alliance hutunza mikataba ya Solidity, dashibodi za wavuti, pamoja na mikataba ya oracle na huduma ya nje ya mnyororo inayoweka bei kwenye mnyororo.",
-  },
-  stablepay: {
-    description: "Wijeti iliyogatuliwa kikamilifu, inayofanya kazi upande wa kiteja pekee, kwa kupokea malipo ya sarafu za kidijitali na stablecoin.",
-    about: "Ikiwekwa kwenye tovuti, wijeti ya StablePay huwasiliana moja kwa moja na smart contract, bila seva za kati. Wateja wanaweza kulipa kwa sarafu asilia ya mnyororo au kwa stablecoin zinazodhaminiwa nayo, huku ubadilishaji kati ya hizo mbili ukifanyika wenyewe. Dashibodi ya mfanyabiashara huonyesha malipo yaliyopokelewa.",
-  },
-  gluon: {
-    description: "Itifaki ya stablecoin inayojiendesha yenyewe na kudhaminiwa na sarafu za kidijitali, inayogawa akiba kuwa tokeni thabiti na tokeni zinazobadilika bei.",
-    about: "Ikichochewa na fizikia ya nyuklia, Gluon hugawa rasilimali ya akiba iliyopo kuwa “neutron” thabiti na “proton” inayobadilika bei kupitia mgawanyiko (fission), na kuziunganisha tena kupitia muungano (fusion). Ina matoleo kwenye minyororo ya EVM, Ergo na Solana, pamoja na SDK na uthibitisho rasmi katika Rocq (Coq) prover.",
-  },
-  fate: {
-    description: "Makundi ya utabiri yaliyogatuliwa na yasiyo na kikomo cha muda, ambapo watumiaji hununua na kuuza bullCoin na bearCoin.",
-    about: "Fate inachukua nafasi ya vitabu vya oda kwa muundo wa vault mbili, ili watumiaji waweze kubashiri mwelekeo wa bei katika soko lililo wazi wakati wote bila tarehe ya mwisho. Inafanya kazi kwenye minyororo ya EVM, Sui na Solana, na hupata bei kutoka kwa watoa huduma wengi wa oracle.",
-  },
-  tectonic: {
-    description: "Itifaki ya stablecoin kwa minyororo ya EVM, yenye kiolesura cha wavuti cha kuchunguza usambazaji, EquityCoin na kuanzisha ukombozi.",
-  },
-  chainvoice: {
-    description: "Jukwaa la ankara lililogatuliwa kwa kuunda, kusimamia na kulipa ankara kwenye mnyororo bila uwezekano wa kughushi.",
-    about: "Chainvoice hutumia smart contract zinazooana na EVM ili kuendesha kiotomatiki mtiririko wa malipo ya ankara na kupunguza utegemezi kwa wakala wa kati. Watumiaji wanaweza kuunda ankara, kusimamia malipo na kufuatilia historia ya miamala kwa uwazi.",
   },
   zplit: {
     description: "Programu ya simu inayotanguliza faragha kwa kugawana gharama za kikundi, inayofanya kazi bila mtandao na kusawazisha data rika kwa rika.",
@@ -139,14 +113,6 @@ const sw: Record<string, ProjectText> = {
   "open-verifiable-llm": {
     description: "LLM zilizo wazi kikamilifu, zenye weights na data huria, ambazo mafunzo yake yanaweza kuthibitishwa kwa kujitegemea na zinazoweza kuendeshwa kwenye kifaa chako.",
   },
-  "identity-tokens": {
-    description: "Tokeni za utambulisho zinazojitolewa na mtu mwenyewe, zinazotegemea NFT, ambazo mtu yeyote anaweza kuzithibitisha, zikijenga mtandao wa uaminifu kwenye mnyororo.",
-    about: "Ichukulie kama pasipoti unayojitolea mwenyewe, bila kuhitaji serikali, taasisi wala mtu wa kati. Tokeni za utambulisho zinaweza kubeba metadata ya hiari, na wamiliki wengine wa tokeni wanaweza kuzithibitisha kwenye mnyororo.",
-  },
-  tnt: {
-    description: "Trust Network Tokens: mfumo wa ERC-721 wa tokeni zisizohamishika kwa kutoa na kubatilisha vyeti vya uaminifu vinavyoweza kuthibitishwa.",
-    about: "Mashirika husambaza mkataba wao wa TNT kupitia factory, hutoa tokeni kwa watumiaji, huzibatilisha inapohitajika, na hutunza rejista ya mahusiano ya uaminifu inayoweza kuthibitishwa kwenye mnyororo.",
-  },
   "agora-blockchain": {
     description: "Chaguzi zisizoweza kuchezewa zinazohamisha algorithm za upigaji kura za Agora kwenye mnyororo.",
     about: "Agora Blockchain huhamishia algorithm za kuhesabu kura kama Borda, IRV na Oklahoma kwenye smart contract ili kura zisiweze kubadilishwa na wasimamizi, washambulizi au mtu yeyote mwenye ufikiaji wa hifadhidata.",
@@ -191,63 +157,6 @@ const sw: Record<string, ProjectText> = {
   },
   "idb-backup": {
     description: "Maktaba nyepesi ya TypeScript ya kuhifadhi nakala na kurejesha hifadhidata za IndexedDB kama JSON inayohifadhi aina za data.",
-  },
-  bene: {
-    description: "Itifaki ya kuchangisha fedha isiyohitaji kuaminiana: miradi hupata fedha tu ikifikia lengo lake, na wachangiaji hupokea tokeni za Proof-of-Funding.",
-    about: "Wamiliki wa miradi huunda vault ya ufadhili yenye kiwango cha ubadilishaji, lengo la chini la ufadhili na tarehe ya mwisho. Wachangiaji hupokea tokeni za proof-of-funding; lengo lisipofikiwa kwa wakati, wanaweza kurejeshewa fedha zao. Bene inafanya kazi kwenye minyororo ya EVM na Ergo, ikiwa na kiolesura kinachofanya kazi kikamilifu upande wa kiteja.",
-  },
-  "orb-oracle": {
-    description: "Oracle zilizogatuliwa: vinjari vyanzo vya data, wasilisha thamani, na usambaze oracle za msingi au zilizounganishwa kwenye mnyororo.",
-    about: "Orb Oracle humruhusu mtu yeyote kuzindua oracle za msingi zinazoungwa mkono na utawala au kuunda mpya kutokana na vyanzo vilivyopo, huku vipindi vya bei vilivyopimwa kwa muda vikifuatiliwa kwenye mnyororo. Huduma ya Poster huendesha kiotomatiki uwasilishaji wa thamani kutoka vyanzo kama Chainlink, Pyth au REST API, na itifaki hii imethibitishwa rasmi katika Rocq prover.",
-  },
-  windmill: {
-    description: "Soko la kubadilishana kwenye mnyororo linalotegemea mnada, ambapo oda hulinganishwa na keeper bots kufuatana na mikondo ya bei inayobadilika.",
-    about: "Badala ya kitabu kikuu cha oda, Windmill huhifadhi oda za kununua na kuuza kwenye mnyororo na kuwaruhusu keepers wanaojiendesha wenyewe kuzilinganisha kadiri mikondo ya bei ya mnada wa Kiholanzi inavyobadilika. Keepers hupata zawadi kwa kulinganisha oda, na malipo yote hukamilika kwa pamoja kwenye mnyororo.",
-  },
-  maelstrom: {
-    description: "Itifaki ya ukwasi iliyogatuliwa kwa tokeni za ERC-20, yenye mikondo ya bei ya kununua na kuuza inayoweza kurekebishwa.",
-  },
-  "hammer-auction-house": {
-    description: "Jukwaa la minada lililogatuliwa linalosaidia minada ya Kiingereza, ya Kiholanzi, ya kila mtu kulipa (all-pay) na ya Vickrey kwa NFT na tokeni.",
-  },
-  hodlcoin: {
-    description: "Vault za staking zinazojiimarisha zenyewe, ambazo bei yake imethibitishwa kihisabati kuwa hupanda daima.",
-    about: "Mtu yeyote anaweza kuunda vault ya staking ya hodlCoin kwa tokeni ya ERC-20. Ada za kutoa staking huwazawadia waundaji wa vault na wanaoweka staking kwa muda mrefu, na kuna matoleo kwa minyororo ya EVM na Ergo.",
-  },
-  karma: {
-    description: "Makundi ya utabiri yaliyogatuliwa yenye oracle za ndani.",
-  },
-  fairfund: {
-    description: "Ufadhili unaoendeshwa na jumuiya: sambaza vault, weka fedha, piga kura kuhusu mapendekezo na gawa fedha kwa uwazi.",
-  },
-  bountiful: {
-    description: "Fadhili uundaji kupitia ushindani wa wazi: zawadi hutolewa tu tatizo linapotatuliwa kwa njia inayoweza kuthibitishwa.",
-  },
-  raindrop: {
-    description: "Jukwaa lililogatuliwa la kusambaza tokeni kwa airdrop na madai ya tokeni.",
-  },
-  clowder: {
-    description: "Unda na simamia Contribution Accounting Tokens (CATs) zinazofuatilia michango ya thamani ndani ya mashirika yaliyogatuliwa.",
-  },
-  xops: {
-    description: "Injini ya kuhamisha thamani iliyojengwa kwa CI/CD, inayotolewa kama GitHub Action: PR zilizounganishwa hugeuka kuwa malipo yaliyotiwa sahihi kwenye mnyororo.",
-    about: "Tukio la hazina kama pull request iliyounganishwa huzalisha nia ya malipo; binadamu huitia sahihi, workflow huikamilisha kwenye mnyororo na kurudisha stakabadhi. Inaendeshwa ndani ya CI yako mwenyewe, haihitaji seva inayoendeshwa na mradi, na kwa chaguo-msingi hutumia hali salama ya dry-run.",
-  },
-  walletlink: {
-    description: "Njia ya bure isiyotegemea SaaS ya kuunganisha frontend na pochi za EVM, na mbadala wa moja kwa moja wa mifumo inayotegemea WalletConnect.",
-  },
-  vouchme: {
-    description: "Mfumo wa ushuhuda unaotegemea blockchain kwa ajili ya kujenga sifa iliyo wazi na inayoweza kuthibitishwa.",
-  },
-  treee: {
-    description: "Rekodi upandaji wa miti, itengeneze kama NFT na uchunguze juhudi za kijani zilizo karibu nawe kwenye ramani.",
-    about: "Programu ya simu ya Treee na mikataba yake ya Solidity hutoa uthibitisho wa miti iliyopandwa kwenye mnyororo, usimamizi wa mashirika na utoaji wa NFT, kwa ufuatiliaji wa uendelevu ulio wazi na unaoweza kukaguliwa.",
-  },
-  plaza: {
-    description: "Kitovu cha uratibu kwenye mnyororo kinachoanzia na ramani, kwa kuunda na kuchangia miradi ya maendeleo inayohusishwa na maeneo mahususi.",
-  },
-  "stable-viewpoints": {
-    description: "Chapisho huru lenye makala zilizofanyiwa utafiti wa kina kuhusu jinsi teknolojia inavyoweza kuleta uthabiti duniani.",
   },
   scavenger: {
     description: "Kithibitishaji cha teoremu kiotomatiki kwa mantiki ya daraja la kwanza, kinachotegemea conflict resolution calculus.",

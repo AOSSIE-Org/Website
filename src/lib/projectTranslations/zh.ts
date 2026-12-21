@@ -51,34 +51,12 @@ const zh: Record<string, ProjectText> = {
     description: "一个完全本地运行、容器化、由智能体驱动的平台，可将教学大纲 PDF 转化为备考资料。",
     about: "LibrEd 借助 Ollama 调用本地大语言模型，从原始教学大纲 PDF 中抓取、分类并生成学习资料。所有处理都在您的设备上完成，无需外部 API 或云服务，整个系统通过 Docker Compose 运行。",
   },
-  minichain: { description: "一个面向教育、研究与创新的极简区块链。" },
   "mind-the-word": {
     description: "一款浏览器扩展，在您访问的每个网页上翻译少量单词，帮助您学习一门新语言。",
     about: "由于每个页面只翻译少数几个单词，其含义很容易通过上下文推断出来，让您在用母语浏览网页的同时自然而然地积累词汇。",
   },
   starcross: { description: "一款天文应用，可根据您的实际位置观赏恒星、行星和星座。" },
   "aossie-scholar": { description: "一款 Chrome 扩展，可根据研究人员的 Google Scholar 个人资料计算其学术表现指标。" },
-  djed: {
-    description: "一个经过形式化验证、以加密资产为抵押的自主稳定币协议。",
-    about: "Djed 通过双币设计维持稳定币锚定：StableCoin 追踪目标价格，ReserveCoin 为其提供支撑并吸收波动。Djed Alliance 负责维护 Solidity 合约、网页仪表板，以及将价格上链的预言机合约和链下推送服务。",
-  },
-  stablepay: {
-    description: "一个完全去中心化、纯客户端运行的组件，用于接收加密货币和稳定币付款。",
-    about: "嵌入网站后，StablePay 组件直接与智能合约交互，无需任何中间服务器。顾客可以使用链上原生加密货币或以其为抵押的稳定币付款，两者之间可自动兑换。商家仪表板会显示已收到的付款。",
-  },
-  gluon: {
-    description: "一个以加密资产为抵押的自主稳定币协议，将储备资产拆分为稳定代币和波动代币。",
-    about: "Gluon 的设计灵感源自核物理：通过“裂变”将现有储备资产拆分为稳定的“中子”和波动的“质子”，再通过“聚变”将二者重新合并。它在 EVM 链、Ergo 和 Solana 上均有实现，并提供 SDK 以及在 Rocq（Coq）证明器中的形式化。",
-  },
-  fate: {
-    description: "去中心化的永续预测池，用户可在其中买卖 bullCoin 和 bearCoin。",
-    about: "Fate 以双金库设计取代订单簿，让用户在永不到期、全天候运行的市场中押注价格走势。它运行于 EVM 链、Sui 和 Solana，价格数据来自多个预言机提供方。",
-  },
-  tectonic: { description: "一个面向 EVM 链的稳定币协议，配有网页界面，可浏览部署情况、EquityCoin 并发起赎回。" },
-  chainvoice: {
-    description: "一个去中心化的开票平台，可在链上创建、管理和支付防篡改的发票。",
-    about: "Chainvoice 利用兼容 EVM 的智能合约自动化发票付款流程，减少对中介机构的依赖。用户可以创建发票、管理付款，并透明地追踪交易记录。",
-  },
   zplit: {
     description: "一款隐私优先的移动应用，用于分摊群组开销，支持离线使用和点对点同步。",
     about: "Zplit 无需中央服务器即可完成开销记录、群组管理和债务计算。数据保存在您的设备上，并通过 Wi-Fi Direct、蓝牙或 NFC 进行点对点同步。",
@@ -125,14 +103,6 @@ const zh: Record<string, ProjectText> = {
   },
   "ai-keyboard": { description: "一款面向移动设备的 AI 驱动键盘。" },
   "open-verifiable-llm": { description: "完全开放、开放权重、开放数据的大语言模型，其训练过程可被独立验证，并可在本地运行。" },
-  "identity-tokens": {
-    description: "基于 NFT、自行签发的身份代币，任何人都可以为其背书，从而在链上构建信任网络。",
-    about: "可以把它看作一本由您自己签发的护照，无需政府、机构或中间人参与。身份代币可以携带可选的元数据，其他代币持有者可以在链上为其担保。",
-  },
-  tnt: {
-    description: "Trust Network Tokens：一个不可转让的 ERC-721 框架，用于签发和撤销可验证的信任凭证。",
-    about: "各组织通过工厂合约部署自己的 TNT 合约，向用户签发代币，并可选择撤销，同时维护一份可在链上验证的信任关系登记册。",
-  },
   "agora-blockchain": {
     description: "防篡改的选举系统，将 Agora 的投票算法搬到链上。",
     about: "Agora Blockchain 将 Borda、IRV 和 Oklahoma 等计票算法部署到智能合约上，使选票无法被管理员、攻击者或任何能访问数据库的人篡改。",
@@ -172,41 +142,6 @@ const zh: Record<string, ProjectText> = {
   },
   autoinitialissues: { description: "一个 GitHub Action，可从预设题库或借助 AI 生成，为新仓库自动创建定义清晰的入门议题。" },
   "idb-backup": { description: "一个轻量级 TypeScript 库，可将 IndexedDB 数据库备份和恢复为保留类型信息的 JSON。" },
-  bene: {
-    description: "一个无需信任的筹款协议：项目只有在达成目标后才能动用资金，出资者会获得 Proof-of-Funding 代币。",
-    about: "项目方创建一个筹款金库，设定兑换比率、最低筹款目标和截止日期。出资者会获得出资证明代币；如果未能按时达成目标，他们可以取回资金。Bene 运行于 EVM 链和 Ergo 之上，界面完全在客户端运行。",
-  },
-  "orb-oracle": {
-    description: "去中心化预言机：浏览数据源、提交数据，并在链上部署基础预言机或组合预言机。",
-    about: "Orb Oracle 让任何人都可以发布由治理机制支撑的基础预言机，或基于现有数据源组合出新的预言机，并在链上追踪时间加权的价格区间。Poster 服务可自动从 Chainlink、Pyth 或 REST API 等来源提交数据，该协议已在 Rocq 证明器中完成形式化。",
-  },
-  windmill: {
-    description: "一个基于拍卖的链上交易所，由守护机器人沿动态定价曲线撮合订单。",
-    about: "Windmill 不使用中心化的限价订单簿，而是将买卖订单存储在链上，随着荷兰式拍卖价格曲线的变化，由自主运行的守护者进行撮合。守护者可获得撮合奖励，所有结算均在链上以原子方式完成。",
-  },
-  maelstrom: { description: "一个面向 ERC-20 代币的去中心化流动性协议，支持自定义买入和卖出定价曲线。" },
-  "hammer-auction-house": { description: "一个去中心化拍卖平台，支持针对 NFT 和代币的英式、荷兰式、全员支付式和维克里拍卖。" },
-  hodlcoin: {
-    description: "自我稳定的质押金库，其价格经数学证明始终只涨不跌。",
-    about: "任何人都可以为 ERC-20 代币创建 hodlCoin 质押金库。解除质押的手续费会奖励给金库创建者和长期质押者，项目在 EVM 链和 Ergo 上均有实现。",
-  },
-  karma: { description: "内置预言机的去中心化预测池。" },
-  fairfund: { description: "社区驱动的资金筹集：部署金库、存入资金、对提案投票，并透明地分配资金。" },
-  bountiful: { description: "通过公开竞争资助开发：只有在问题被可验证地解决后，才会发放悬赏奖励。" },
-  raindrop: { description: "一个用于空投和代币领取的去中心化代币分发平台。" },
-  clowder: { description: "创建和管理贡献记账代币（CAT），用于追踪去中心化组织内部的价值贡献。" },
-  xops: {
-    description: "一个原生于 CI/CD 的价值转移引擎，以 GitHub Action 形式发布：合并的 PR 会变成经过签名的链上付款。",
-    about: "合并拉取请求等仓库事件会生成一个付款意向；由人工签名后，工作流在链上完成结算，并回传一张收据。它在您自己的 CI 中运行，无需项目方运营的服务器，并默认采用安全的试运行模式。",
-  },
-  walletlink: { description: "一种免费、不依赖 SaaS 的方式，用于将前端连接到 EVM 钱包，可直接替代基于 WalletConnect 的技术栈。" },
-  vouchme: { description: "一个基于区块链的推荐评价系统，用于建立透明、可验证的声誉。" },
-  treee: {
-    description: "记录植树活动，将其铸造为 NFT，并在地图上探索附近的绿色环保行动。",
-    about: "Treee 的移动应用和 Solidity 合约提供植树的链上验证、组织管理和 NFT 发行功能，实现透明、可审计的可持续发展追踪。",
-  },
-  plaza: { description: "一个以地图为核心的链上协作中心，用于创建和参与基于地理位置的公益影响力项目。" },
-  "stable-viewpoints": { description: "一份独立刊物，刊载经过深入研究的文章，探讨技术如何为世界带来稳定。" },
   scavenger: { description: "一个基于冲突消解演算的一阶逻辑自动定理证明器。" },
   skeptik: { description: "用于压缩由 SAT/SMT 求解器和自动定理证明器生成的形式化证明的算法。" },
   sensala: { description: "一个用于自然语言处理的动态语义框架。" },

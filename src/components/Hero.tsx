@@ -19,20 +19,13 @@ const HubDiagram3D = dynamic(() => import("./HubDiagram3D"), {
 const PROJECT_SVGS = [
   "/brand/project_svgs/MoveYourBody_logo.svg",
   "/brand/project_svgs/carbonTracker_logo.svg",
-  "/brand/project_svgs/chainvoice_logo.svg",
-  "/brand/project_svgs/dit_logo.svg",
-  "/brand/project_svgs/djed_alliance_logo.svg",
   "/brand/project_svgs/ellena_logo.svg",
-  "/brand/project_svgs/fate_logo.svg",
-  "/brand/project_svgs/minichain_logo.svg",
   "/brand/project_svgs/ogh_logo.svg",
   "/brand/project_svgs/pictopy_logo.svg",
   "/brand/project_svgs/rein_logo.svg",
   "/brand/project_svgs/resonate_logo.svg",
   "/brand/project_logos/skills_logo.png",
-  "/brand/project_svgs/stablepay_logo.svg",
   "/brand/project_svgs/thrubox_logo.svg",
-  "/brand/project_svgs/tnt_logo.svg",
   "/brand/project_svgs/zplit_logo.svg",
 ];
 

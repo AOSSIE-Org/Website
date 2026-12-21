@@ -2,7 +2,7 @@
 
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
-import { GSOC_URL, PARTNER_MAILTO, STABILITY_NEXUS_URL } from "@/config/links";
+import { GSOC_URL, PARTNER_MAILTO } from "@/config/links";
 
 interface Partner {
   name: string;
@@ -24,13 +24,6 @@ const PARTNERS: Partner[] = [
     width: 205,
     height: 26,
   },
-  {
-    name: "Stability Nexus",
-    href: STABILITY_NEXUS_URL,
-    logo: "/brand/icons/stability_nexus_full_logo.svg",
-    width: 340,
-    height: 131,
-  },
 ];
 
 export default function Sponsors() {
@@ -47,7 +40,7 @@ export default function Sponsors() {
         </p>
       </div>
 
-      <ul className="grid grid-cols-1 sm:grid-cols-2 border-t border-border divide-y sm:divide-y-0 sm:divide-x divide-border">
+      <ul className="grid grid-cols-1 border-t border-border divide-y divide-border">
         {PARTNERS.map((partner) => (
           <li key={partner.name}>
             <a

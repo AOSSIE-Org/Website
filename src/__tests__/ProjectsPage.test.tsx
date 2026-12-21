@@ -2,10 +2,8 @@ import { fireEvent, screen, within } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import ProjectsPage from '@/app/[locale]/projects/page';
 import {
-  ORGANIZATION_GITHUB,
   getAllProjects,
   getLastActivity,
-  getOrganization,
   getProjectStars,
   getRepoStars,
   githubUrl,
@@ -189,29 +187,29 @@ describe('Projects page: search and filters', () => {
     expect(shownNames()).toHaveLength(expected);
   });
 
-  it('filters by organization, counting matches per chip and disabling empty ones', () => {
+  it('filters by topic, counting matches per chip and disabling empty ones', () => {
     renderWithIntl(<ProjectsPage />);
-    const nexus = ALL.filter((p) => getOrganization(p) === 'Stability Nexus');
-    const nexusChip = chip(t.organizationsLabel, /^Stability Nexus/);
-    expect(nexusChip).toHaveTextContent(String(nexus.length));
-    fireEvent.click(nexusChip);
-    expect(nexusChip).toHaveAttribute('aria-pressed', 'true');
-    expect(resultCount()).toBe(`${nexus.length} projects`);
-    shownNames().forEach((n) => expect(getOrganization(byName(n))).toBe('Stability Nexus'));
+    const mobile = ALL.filter((p) => p.topics.includes('Mobile'));
+    const mobileChip = chip(t.topicsLabel, /^Mobile/);
+    expect(mobileChip).toHaveTextContent(String(mobile.length));
+    fireEvent.click(mobileChip);
+    expect(mobileChip).toHaveAttribute('aria-pressed', 'true');
+    expect(resultCount()).toBe(`${mobile.length} projects`);
+    shownNames().forEach((n) => expect(byName(n).topics).toContain('Mobile'));
 
-    // Counts for the other dimensions follow the organization filter
-    const nexusAi = nexus.filter((p) => p.topics.includes('Artificial Intelligence')).length;
-    expect(chip(t.topicsLabel, /^Artificial Intelligence/)).toHaveTextContent(String(nexusAi));
+    // Counts for the other dimensions follow the topic filter
+    const mobileFinance = mobile.filter((p) => p.themes.includes('Finance')).length;
+    expect(chip(t.themesLabel, /^Finance/)).toHaveTextContent(String(mobileFinance));
 
-    // PictoPy is an AOSSIE project: nothing matches, but the active chip stays usable
+    // PictoPy is not a mobile or blockchain project: nothing matches, but the active chip stays usable
     search('PictoPy');
-    expect(chip(t.organizationsLabel, /^Djed Alliance/)).toBeDisabled();
-    expect(nexusChip).toBeEnabled();
+    expect(chip(t.topicsLabel, /^Blockchain/)).toBeDisabled();
+    expect(mobileChip).toBeEnabled();
     expect(screen.getByText(t.noResults)).toBeInTheDocument();
 
     fireEvent.click(textButton(t.resetFilters)!);
     expect(resultCount()).toBe(`${ALL.length} projects`);
-    expect(chip(t.organizationsLabel, /^All/)).toHaveAttribute('aria-pressed', 'true');
+    expect(chip(t.topicsLabel, /^All/)).toHaveAttribute('aria-pressed', 'true');
     expect(within(controls()).getByRole('searchbox')).toHaveValue('');
   });
 
@@ -235,18 +233,6 @@ describe('Projects page: search and filters', () => {
 });
 
 describe('Projects page: grouping', () => {
-  it('groups by organization with each organization’s mark, count and GitHub link', () => {
-    renderWithIntl(<ProjectsPage />);
-    choose(t.groupBy, t.organizationsLabel);
-    for (const org of ['AOSSIE', 'Stability Nexus', 'Djed Alliance'] as const) {
-      const section = region(org)!;
-      const count = ALL.filter((p) => getOrganization(p) === org).length;
-      expect(articles(section)).toHaveLength(count);
-      expect(within(section).getByRole('link', { name: /^GitHub/ })).toHaveAttribute('href', ORGANIZATION_GITHUB[org]);
-      expect(section.querySelector('img')).not.toBeNull();
-    }
-  });
-
   it('collapses and expands groups one by one or all at once', () => {
     renderWithIntl(<ProjectsPage />);
     choose(t.groupBy, t.themesLabel);
@@ -279,7 +265,7 @@ describe('Projects page: grouping', () => {
 
   it('hides "collapse all" when only one group is left', () => {
     renderWithIntl(<ProjectsPage />);
-    choose(t.groupBy, t.organizationsLabel);
+    choose(t.groupBy, t.topicsLabel);
     search('PictoPy');
     expect(document.querySelectorAll('section[aria-label]')).toHaveLength(1);
     expect(textButton(t.collapseAll)).toBeNull();
@@ -293,7 +279,6 @@ describe('Projects page: cards', () => {
     const card = cardOf(project.name);
     const stars = getProjectStars(project);
     expect(within(card).getByTitle(`${stars} GitHub stars`)).toHaveTextContent(String(stars));
-    expect(within(card).getByText(getOrganization(project))).toBeInTheDocument();
     expect(within(card).getByText(project.description)).toBeInTheDocument();
     project.topics.forEach((topic) => expect(within(card).getByText(topic)).toBeInTheDocument());
     expect(within(card).getByRole('link', { name: project.name })).toHaveAttribute('href', githubUrl(project.repositories[0]));

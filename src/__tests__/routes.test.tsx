@@ -21,7 +21,7 @@ import getRequestConfig from '@/i18n/request';
 import { generateLocaleMetadata, generatePageMetadata } from '@/i18n/metadata';
 import { MESSAGES } from '@/i18n/messages';
 import { languages } from '@/config/languages';
-import { GITHUB_SPONSORS_URL, GSOC_URL, STABILITY_NEXUS_URL } from '@/config/links';
+import { GITHUB_SPONSORS_URL, GSOC_URL } from '@/config/links';
 import { SUPPORTERS } from '@/config/support';
 import { messages, renderWithIntl } from './test-utils/render';
 import { notFound } from './test-utils/next-navigation';
@@ -187,8 +187,6 @@ describe('Support page', () => {
     // Supporters are linked by name, with no sponsorship tier claimed
     const gsoc = within(main).getByRole('link', { name: /Google Summer of Code/ });
     expect(gsoc).toHaveAttribute('href', GSOC_URL);
-    const nexus = within(main).getByRole('link', { name: /Stability Nexus/ });
-    expect(nexus).toHaveAttribute('href', STABILITY_NEXUS_URL);
     expect(within(main).queryByText(/Platinum|Gold|Silver|Bronze/)).toBeNull();
 
     const open = vi.spyOn(window, 'open').mockReturnValue(null);
@@ -199,11 +197,8 @@ describe('Support page', () => {
 });
 
 describe('Supporters (config/support)', () => {
-  it('lists Google Summer of Code and Stability Nexus with https links and no tier', () => {
-    expect(SUPPORTERS).toEqual([
-      { name: 'Google Summer of Code', link: GSOC_URL },
-      { name: 'Stability Nexus', link: STABILITY_NEXUS_URL },
-    ]);
+  it('lists Google Summer of Code with an https link and no tier', () => {
+    expect(SUPPORTERS).toEqual([{ name: 'Google Summer of Code', link: GSOC_URL }]);
     SUPPORTERS.forEach((s) => expect(new URL(s.link).protocol).toBe('https:'));
   });
 });
