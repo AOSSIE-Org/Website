@@ -87,7 +87,7 @@ Status of the GSoC / AOSSIE project checklist for this website:
    - [x] Has a `sitemap.xml` and a `robots.txt` that blocks `/pr-preview/`.
    - [x] Has OpenSSF Scorecard analysis (`.github/workflows/scorecard.yml`) and a security policy (`SECURITY.md`).
    - [x] Has CodeRabbit automated AI code review tailored to this project (`.coderabbit.yaml`).
-   - [x] Has open-source legal compliance (`DCO.md`, `COPYRIGHT.md`, `Contributors.md`).
+   - [x] Has open-source legal compliance (`DCO.md`, `COPYRIGHT.md`).
 
 ---
 
@@ -103,7 +103,7 @@ Status of the GSoC / AOSSIE project checklist for this website:
   - Zero-bundle-size footprint for static translations using Server Components & Client `useTranslations`.
 - **Developer Experience:** Strict TypeScript compilation and ES Lint setup.
 - **Application Control Compatibility:** Configured with manual Webpack & Turbopack alias resolution to bypass restrictive execution environments blocking native binary compiles.
-- **Open-Source Governance & CI/CD:** Integrated GitHub Actions workflows (`ci.yml`, `nextjs.yml`, `label-merge-conflicts.yml`), `.coderabbit.yml`, and `DCO.md` legal documentation.
+- **Open-Source Governance & CI/CD:** Integrated GitHub Actions workflows (`ci.yml`, `nextjs.yml`, `label-merge-conflicts.yml`), `.coderabbit.yaml`, and `DCO.md` legal documentation.
 - **AI Agent Pairing Ready:** Includes `AGENTS.md` and `CLAUDE.md` to guide AI development agents.
 
 ---

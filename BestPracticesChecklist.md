@@ -42,8 +42,8 @@
 - [x] 🔴 **contribution** — `CONTRIBUTING.md` explains the contribution process (e.g., PRs are used, how to open one).
   - *Evidence URL:* https://github.com/AOSSIE-Org/Website/blob/main/CONTRIBUTING.md
 
-- [x] 🟡 **contribution_requirements** — `CONTRIBUTING.md` references acceptable contribution standards (coding style, tests required, etc.).
-  - *Evidence URL:* https://github.com/AOSSIE-Org/Website/blob/main/CONTRIBUTING.md#-code-style--architecture
+- [x] 🟡 **contribution_requirements** — `README.md` (linked from `CONTRIBUTING.md`) references acceptable contribution standards (coding style, tests required, etc.).
+  - *Evidence URL:* https://github.com/AOSSIE-Org/Website/blob/main/README.md#code-style--architecture
 
 - [x] 🔴 **documentation_basics** — Basic documentation exists for the software (README, Wiki, or docs folder).
   - *Evidence URL:* https://github.com/AOSSIE-Org/Website#readme
@@ -146,13 +146,13 @@
 ### New Functionality Testing Policy
 
 - [x] 🔴 **test_policy** — The project has a general policy that new functionality must include tests in the automated test suite.
-  - *Evidence URL:* https://github.com/AOSSIE-Org/Website/blob/main/CONTRIBUTING.md#-pull-request-guidelines
+  - *Evidence URL:* https://github.com/AOSSIE-Org/Website/blob/main/README.md#before-opening-a-pull-request
 
 - [x] 🔴 **tests_are_added** — Evidence exists that the test policy has been followed in recent major changes.
   - *Evidence URL:* https://github.com/AOSSIE-Org/Website/tree/main/src/__tests__
 
 - [x] 🔵 **tests_documented_added** — The test policy is documented in contribution instructions. *(SUGGESTED)*
-  - *Evidence URL:* https://github.com/AOSSIE-Org/Website/blob/main/CONTRIBUTING.md#-pull-request-guidelines
+  - *Evidence URL:* https://github.com/AOSSIE-Org/Website/blob/main/README.md#before-opening-a-pull-request
 
 ### Linting / Warning Flags
 
