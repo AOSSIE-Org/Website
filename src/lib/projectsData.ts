@@ -148,6 +148,7 @@ export const PROJECTS_DATA: Project[] = [
     description: "Analyses your news or social feed and presents credible counter-narratives from reliable sources.",
     about:
       "Perspective is designed to break the echo chambers created by personalised content algorithms. It surfaces well-reasoned alternative viewpoints and up-to-date facts alongside the content you read, helping you think critically.",
+    logo: "/brand/project_logos/perspective_logo.svg",
     topics: ["Artificial Intelligence"],
     themes: ["Communication"],
     repositories: [{ fullName: "AOSSIE-Org/Perspective", language: "TypeScript" }],
@@ -228,6 +229,7 @@ export const PROJECTS_DATA: Project[] = [
     description: "A real-time debating platform where you face human opponents or LLM-powered AI challengers.",
     about:
       "DebateAI helps people sharpen their communication skills through structured debates with opening, cross-examination and closing rounds. Users can debate each other over WebSockets and WebRTC, or practise against AI opponents that adapt their counter-arguments to your input.",
+    logo: "/brand/project_logos/debateai_logo.svg",
     topics: ["Artificial Intelligence"],
     themes: ["Education", "Communication"],
     repositories: [
@@ -265,6 +267,7 @@ export const PROJECTS_DATA: Project[] = [
     description: "A browser extension that helps you learn a new language by translating a few words on every page you visit.",
     about:
       "Because only a few words on each page are translated, their meaning is easy to infer from context, so vocabulary is picked up naturally while browsing in your native language.",
+    logo: "/brand/project_logos/mindtheword_logo.png",
     topics: ["Mobile"],
     themes: ["Education"],
     repositories: [
@@ -278,6 +281,7 @@ export const PROJECTS_DATA: Project[] = [
     slug: "starcross",
     name: "Starcross",
     description: "An astronomy app to gaze at stars, planets and constellations based on your actual location.",
+    logo: "/brand/project_logos/starcross_logo.png",
     topics: ["Mobile"],
     themes: ["Education"],
     repositories: [
@@ -291,6 +295,7 @@ export const PROJECTS_DATA: Project[] = [
     slug: "aossie-scholar",
     name: "AOSSIE Scholar",
     description: "A Chrome extension that calculates performance-based metrics for researchers from their Google Scholar profile.",
+    logo: "/brand/project_logos/aossiescholar_logo.png",
     topics: [],
     themes: ["Education"],
     repositories: [{ fullName: "AOSSIE-Org/Aossie-Scholar", language: "JavaScript" }],
@@ -467,6 +472,7 @@ export const PROJECTS_DATA: Project[] = [
     description: "Tools that surface the carbon footprint of everyday choices: a maps extension, an API, a mobile app and voice assistants.",
     about:
       "The Carbon Footprint family started as a browser extension that shows emissions in map services, and grew into a universal emissions API, a React Native app, an Amazon Alexa skill and a Google Assistant action.",
+    logo: "/brand/project_logos/carbonfootprint_logo.png",
     topics: ["Mobile"],
     themes: ["Sustainability"],
     repositories: [
@@ -504,6 +510,7 @@ export const PROJECTS_DATA: Project[] = [
     description: "A privacy-focused desktop app for personal knowledge management with local semantic search and RAG.",
     about:
       "Smart Notes combines a markdown editor with local vector search and on-device language models, so you can ask questions about your notes and discover connections between ideas, offline by default.",
+    logo: "/brand/project_logos/smartnotes_logo.png",
     topics: ["Artificial Intelligence"],
     themes: [],
     repositories: [{ fullName: "AOSSIE-Org/SmartNotes" }],
@@ -527,6 +534,7 @@ export const PROJECTS_DATA: Project[] = [
     description: "An intelligent pregnancy planner that tracks prenatal appointments and gives AI-powered recommendations.",
     about:
       "BabyNest keeps expecting parents organised with trimester-based appointment tracking, country-specific healthcare notifications and personalised guidance.",
+    logo: "/brand/project_logos/babynest_logo.svg",
     topics: ["Artificial Intelligence", "Mobile"],
     themes: [],
     repositories: [{ fullName: "AOSSIE-Org/BabyNest", language: "JavaScript" }],
@@ -570,6 +578,7 @@ export const PROJECTS_DATA: Project[] = [
     slug: "open-verifiable-llm",
     name: "OpenVerifiableLLM",
     description: "Fully open, open-weight, open-data LLMs whose training can be independently verified and that run locally.",
+    logo: "/brand/project_logos/openverifiablellm_logo.svg",
     topics: ["Artificial Intelligence"],
     themes: ["Infrastructure"],
     repositories: [{ fullName: "AOSSIE-Org/OpenVerifiableLLM", language: "Python" }],
@@ -609,6 +618,7 @@ export const PROJECTS_DATA: Project[] = [
     description: "Tamper-proof elections that bring Agora's voting algorithms on-chain.",
     about:
       "Agora Blockchain takes vote-counting algorithms such as Borda, IRV and Oklahoma onto smart contracts so that ballots cannot be altered by admins, attackers or anyone with database access.",
+    logo: "/brand/project_logos/agora_logo.png",
     topics: ["Blockchain"],
     themes: ["Infrastructure"],
     repositories: [{ fullName: "AOSSIE-Org/Agora-Blockchain", language: "JavaScript" }],
@@ -620,6 +630,7 @@ export const PROJECTS_DATA: Project[] = [
     description: "A library of algorithms for counting votes in elections, with web, mobile and Slack front-ends.",
     about:
       "Agora implements dozens of vote-counting methods in Scala, from Approval, Borda and Condorcet variants to the STV system used in the Australian Capital Territory, alongside a REST API, web frontend, Android and iOS apps, and a Slack integration (Slagora).",
+    logo: "/brand/project_logos/agora_logo.png",
     topics: ["Mobile"],
     themes: ["Infrastructure"],
     repositories: [
@@ -834,6 +845,7 @@ export const PROJECTS_DATA: Project[] = [
     description: "Self-stabilising staking vaults whose price is mathematically proven to always increase.",
     about:
       "Anyone can create a hodlCoin staking vault for an ERC-20 token. Unstaking fees reward vault creators and long-term stakers, and there are implementations for EVM chains and Ergo.",
+    logo: "/brand/project_logos/hodlcoin_logo.svg",
     topics: ["Blockchain"],
     themes: ["Finance"],
     repositories: [{ fullName: "StabilityNexus/hodlCoin-Solidity-WebUI" }],
@@ -843,6 +855,7 @@ export const PROJECTS_DATA: Project[] = [
     slug: "karma",
     name: "Karma",
     description: "Decentralised prediction pools with internal oracles.",
+    logo: "/brand/project_logos/karma_logo.png",
     topics: ["Blockchain"],
     themes: ["Finance"],
     repositories: [
@@ -865,6 +878,7 @@ export const PROJECTS_DATA: Project[] = [
     slug: "bountiful",
     name: "Bountiful",
     description: "Fund development through open competition: bounty rewards are released only when a problem is verifiably solved.",
+    logo: "/brand/project_logos/bountiful_logo.png",
     topics: ["Blockchain"],
     themes: ["Finance"],
     repositories: [{ fullName: "StabilityNexus/Bountiful-BountyPlatform-Ergo" }],
@@ -886,6 +900,7 @@ export const PROJECTS_DATA: Project[] = [
     slug: "clowder",
     name: "Clowder",
     description: "Create and manage Contribution Accounting Tokens (CATs) that track value contributions inside decentralised organisations.",
+    logo: "/brand/project_logos/clowder_logo.png",
     topics: ["Blockchain"],
     themes: ["Finance"],
     repositories: [{ fullName: "StabilityNexus/Clowder" }],
@@ -972,6 +987,7 @@ export const PROJECTS_DATA: Project[] = [
     slug: "skeptik",
     name: "Skeptik",
     description: "Algorithms for compressing formal proofs produced by SAT/SMT solvers and automated theorem provers.",
+    logo: "/brand/project_logos/skeptik_logo.png",
     topics: [],
     themes: [],
     repositories: [{ fullName: "AOSSIE-Org/Skeptik" }],
