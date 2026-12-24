@@ -75,7 +75,13 @@ describe('project helpers', () => {
 
 describe('PROJECTS_DATA integrity', () => {
   it('matches each configured logo to a public asset with the exact filename and case', () => {
-    const assets = fs.readdirSync('public', { recursive: true, encoding: 'utf8' })
+    const assets = fs.readdirSync('public', {
+      recursive: true,
+      encoding: 'utf8'
+    })
+      .filter((file) =>
+      fs.statSync(path.join('public', file)).isFile()
+      )
       .map((file) => '/' + file.split(path.sep).join('/'));
     for (const { slug, logo } of projects) {
       if (logo !== undefined) expect(assets, slug).toContain(logo);
