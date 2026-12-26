@@ -14,7 +14,8 @@ export default function LanguageSwitcher() {
 
   const handleLanguageChange = (newLocale: string) => {
     startTransition(() => {
-      router.replace(pathname, { locale: newLocale });
+      const { search, hash } = window.location;
+      router.replace(`${pathname}${search}${hash}`, { locale: newLocale });
     });
   };
 
