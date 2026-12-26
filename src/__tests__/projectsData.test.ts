@@ -1,3 +1,5 @@
+import fs from 'fs';
+import path from 'path';
 import { describe, it, expect } from 'vitest';
 import fc from 'fast-check';
 import {
@@ -72,6 +74,20 @@ describe('project helpers', () => {
 });
 
 describe('PROJECTS_DATA integrity', () => {
+  it('matches each configured logo to a public asset with the exact filename and case', () => {
+    const assets = fs.readdirSync('public', {
+      recursive: true,
+      encoding: 'utf8'
+    })
+      .filter((file) =>
+      fs.statSync(path.join('public', file)).isFile()
+      )
+      .map((file) => '/' + file.split(path.sep).join('/'));
+    for (const { slug, logo } of projects) {
+      if (logo !== undefined) expect(assets, slug).toContain(logo);
+    }
+  });
+
   it('has unique slugs', () => {
     const slugs = projects.map((p) => p.slug);
     expect(new Set(slugs).size).toBe(slugs.length);
