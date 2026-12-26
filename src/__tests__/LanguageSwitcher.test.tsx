@@ -9,7 +9,7 @@ vi.mock('next-intl', () => ({
 }));
 
 vi.mock('@/i18n/navigation', () => ({
-  usePathname: () => '/en',
+  usePathname: () => '/',
   useRouter: () => ({ replace: mockReplace }),
 }));
 
@@ -36,7 +36,7 @@ describe('LanguageSwitcher Component', () => {
     const selectElement = screen.getByRole('combobox', { name: /label/i });
     fireEvent.change(selectElement, { target: { value: 'hi' } });
 
-    expect(mockReplace).toHaveBeenCalledWith('/en', { locale: 'hi' });
+    expect(mockReplace).toHaveBeenCalledWith('/', { locale: 'hi' });
   });
 });
 
@@ -47,6 +47,6 @@ describe('language switching with a URL fragment', () => {
     window.history.replaceState({}, '', '/en?source=home#projects');
     render(<LanguageSwitcher />);
     fireEvent.change(screen.getByRole('combobox', { name: /label/i }), { target: { value: 'hi' } });
-    expect(mockReplace).toHaveBeenCalledWith('/en?source=home#projects', { locale: 'hi' });
+    expect(mockReplace).toHaveBeenCalledWith('/?source=home#projects', { locale: 'hi' });
   });
 });
