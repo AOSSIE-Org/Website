@@ -39,10 +39,10 @@
 - [x] 🔴 **interact** — The project provides information on how to obtain the software, submit bug reports, and contribute.
   - *Evidence URL:* https://github.com/AOSSIE-Org/Website/blob/main/CONTRIBUTING.md
 
-- [x] 🔴 **contribution** — `CONTRIBUTING.md` explains the contribution process (e.g., PRs are used, how to open one).
-  - *Evidence URL:* https://github.com/AOSSIE-Org/Website/blob/main/CONTRIBUTING.md
+- [x] 🔴 **contribution** — AOSSIE's contribution guidelines (linked from `CONTRIBUTING.md`) explain the contribution process (e.g., PRs are used, how to open one).
+  - *Evidence URL:* https://github.com/AOSSIE-Org/Info/blob/main/CONTRIBUTING.md#pull-requests
 
-- [x] 🟡 **contribution_requirements** — `README.md` (linked from `CONTRIBUTING.md`) references acceptable contribution standards (coding style, tests required, etc.).
+- [x] 🟡 **contribution_requirements** — `README.md` (mentioned in `CONTRIBUTING.md`) references acceptable contribution standards (coding style, tests required, etc.).
   - *Evidence URL:* https://github.com/AOSSIE-Org/Website/blob/main/README.md#code-style--architecture
 
 - [x] 🔴 **documentation_basics** — Basic documentation exists for the software (README, Wiki, or docs folder).
