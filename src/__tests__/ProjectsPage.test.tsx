@@ -225,6 +225,112 @@ describe('Projects page: search and filters', () => {
     expect(shownNames()).toHaveLength(ALL.filter((p) => p.topics.includes('Mobile')).length);
   });
 
+  it('selects multiple organizations, toggles each one independently, and clears the row', () => {
+    renderWithIntl(<ProjectsPage />);
+    const aossie = chip(t.organizationsLabel, /^AOSSIE/);
+    const nexus = chip(t.organizationsLabel, /^Stability Nexus/);
+    const all = chip(t.organizationsLabel, /^All/);
+
+    fireEvent.click(aossie);
+    fireEvent.click(nexus);
+    expect(aossie).toHaveAttribute('aria-pressed', 'true');
+    expect(nexus).toHaveAttribute('aria-pressed', 'true');
+    expect(all).toHaveAttribute('aria-pressed', 'false');
+    expect(shownNames().sort()).toEqual(
+      ALL.filter((p) => ['AOSSIE', 'Stability Nexus'].includes(getOrganization(p))).map((p) => p.name).sort(),
+    );
+
+    // Other filter counts reflect the union of both organizations.
+    const mobileCount = ALL.filter((p) =>
+      ['AOSSIE', 'Stability Nexus'].includes(getOrganization(p)) && p.topics.includes('Mobile'),
+    ).length;
+    expect(chip(t.topicsLabel, /^Mobile/)).toHaveTextContent(String(mobileCount));
+
+    fireEvent.click(aossie);
+    expect(aossie).toHaveAttribute('aria-pressed', 'false');
+    expect(nexus).toHaveAttribute('aria-pressed', 'true');
+    expect(shownNames().sort()).toEqual(
+      ALL.filter((p) => getOrganization(p) === 'Stability Nexus').map((p) => p.name).sort(),
+    );
+
+    fireEvent.click(nexus);
+    expect(all).toHaveAttribute('aria-pressed', 'true');
+    expect(shownNames()).toHaveLength(ALL.length);
+
+    fireEvent.click(aossie);
+    fireEvent.click(nexus);
+    fireEvent.click(all);
+    expect(aossie).toHaveAttribute('aria-pressed', 'false');
+    expect(nexus).toHaveAttribute('aria-pressed', 'false');
+    expect(shownNames()).toHaveLength(ALL.length);
+  });
+
+  it('uses OR within each topic and theme row, AND across rows, without duplicate cards', () => {
+    renderWithIntl(<ProjectsPage />);
+    const mobile = chip(t.topicsLabel, /^Mobile/);
+    const ai = chip(t.topicsLabel, /^Artificial Intelligence/);
+    const communication = chip(t.themesLabel, /^Communication/);
+    const education = chip(t.themesLabel, /^Education/);
+
+    fireEvent.click(mobile);
+    fireEvent.click(ai);
+    const topics = ALL.filter((p) => p.topics.includes('Mobile') || p.topics.includes('Artificial Intelligence'));
+    expect(mobile).toHaveAttribute('aria-pressed', 'true');
+    expect(ai).toHaveAttribute('aria-pressed', 'true');
+    expect(shownNames().sort()).toEqual(topics.map((p) => p.name).sort());
+
+    fireEvent.click(communication);
+    fireEvent.click(education);
+    const expected = topics.filter((p) => p.themes.includes('Communication') || p.themes.includes('Education'));
+    expect(communication).toHaveAttribute('aria-pressed', 'true');
+    expect(education).toHaveAttribute('aria-pressed', 'true');
+    expect(shownNames().sort()).toEqual(expected.map((p) => p.name).sort());
+    expect(resultCount()).toBe(`${expected.length} projects`);
+
+    fireEvent.click(chip(t.organizationsLabel, /^AOSSIE/));
+    expect(shownNames().sort()).toEqual(
+      expected.filter((p) => getOrganization(p) === 'AOSSIE').map((p) => p.name).sort(),
+    );
+
+    // Clearing topics does not change the active theme or organization filters.
+    fireEvent.click(chip(t.topicsLabel, /^All/));
+    expect(communication).toHaveAttribute('aria-pressed', 'true');
+    expect(education).toHaveAttribute('aria-pressed', 'true');
+    expect(shownNames().sort()).toEqual(
+      ALL.filter((p) => getOrganization(p) === 'AOSSIE' &&
+        (p.themes.includes('Communication') || p.themes.includes('Education'))).map((p) => p.name).sort(),
+    );
+  });
+
+  it('keeps selected zero-count chips and All usable and resets every selection', () => {
+    renderWithIntl(<ProjectsPage />);
+    fireEvent.click(chip(t.organizationsLabel, /^AOSSIE/));
+    fireEvent.click(chip(t.organizationsLabel, /^Stability Nexus/));
+    fireEvent.click(chip(t.topicsLabel, /^Mobile/));
+    fireEvent.click(chip(t.topicsLabel, /^Artificial Intelligence/));
+    fireEvent.click(chip(t.themesLabel, /^Communication/));
+    fireEvent.click(archivedSwitch());
+    search('no-matching-project-772');
+
+    expect(screen.getByText(t.noResults)).toBeInTheDocument();
+    expect(chip(t.organizationsLabel, /^AOSSIE/)).toBeEnabled();
+    expect(chip(t.organizationsLabel, /^Stability Nexus/)).toBeEnabled();
+    expect(chip(t.organizationsLabel, /^Djed Alliance/)).toBeDisabled();
+    expect(chip(t.organizationsLabel, /^All/)).toBeEnabled();
+    fireEvent.click(chip(t.organizationsLabel, /^AOSSIE/));
+    expect(chip(t.organizationsLabel, /^AOSSIE/)).toHaveAttribute('aria-pressed', 'false');
+    expect(chip(t.organizationsLabel, /^Stability Nexus/)).toHaveAttribute('aria-pressed', 'true');
+
+    fireEvent.click(textButton(t.resetFilters)!);
+    for (const label of [t.organizationsLabel, t.topicsLabel, t.themesLabel]) {
+      expect(chip(label, /^All/)).toHaveAttribute('aria-pressed', 'true');
+      expect(within(group(label)).getAllByRole('button', { pressed: true })).toHaveLength(1);
+    }
+    expect(archivedSwitch()).toBeChecked();
+    expect(within(controls()).getByRole('searchbox')).toHaveValue('');
+    expect(shownNames()).toHaveLength(ALL.length);
+  });
+
   it('shows translated filter labels', () => {
     const hi = messages('hi');
     renderWithIntl(<ProjectsPage />, { locale: 'hi' });

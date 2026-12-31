@@ -30,9 +30,9 @@ import { getProjectText } from "@/lib/projectTranslations";
 type Filter<T> = T | "All";
 
 interface Filters {
-  organization: Filter<Organization>;
-  topic: Filter<Topic>;
-  theme: Filter<Theme>;
+  organization: Organization[];
+  topic: Topic[];
+  theme: Theme[];
 }
 type Dimension = keyof Filters;
 
@@ -43,7 +43,7 @@ type SortDirection = "desc" | "asc";
 const GROUP_KEYS = ["none", "organization", "topic", "theme"] as const;
 type GroupKey = (typeof GROUP_KEYS)[number];
 
-const DEFAULT_FILTERS: Filters = { organization: "All", topic: "All", theme: "All" };
+const DEFAULT_FILTERS: Filters = { organization: [], topic: [], theme: [] };
 
 const ORGANIZATION_MARKS: Record<Organization, string> = {
   AOSSIE: "/brand/icons/aossie_logomark.svg",
@@ -73,9 +73,10 @@ function matchesSearch({ project, text }: RankedProject, query: string) {
 function matchesFilters(item: RankedProject, filters: Filters, skip?: Dimension) {
   const { project } = item;
   return (
-    (skip === "organization" || filters.organization === "All" || item.organization === filters.organization) &&
-    (skip === "topic" || filters.topic === "All" || project.topics.includes(filters.topic)) &&
-    (skip === "theme" || filters.theme === "All" || project.themes.includes(filters.theme))
+    // Match any selection within a dimension, and every active dimension.
+    (skip === "organization" || filters.organization.length === 0 || filters.organization.includes(item.organization)) &&
+    (skip === "topic" || filters.topic.length === 0 || filters.topic.some((topic) => project.topics.includes(topic))) &&
+    (skip === "theme" || filters.theme.length === 0 || filters.theme.some((theme) => project.themes.includes(theme)))
   );
 }
 
@@ -307,24 +308,24 @@ export default function ProjectsPage() {
           {/* Filters */}
           <FilterRow
             label={t("organizationsLabel")}
-            options={["All", ...ORGANIZATIONS]}
-            value={filters.organization}
+            options={ORGANIZATIONS}
+            selected={filters.organization}
             onChange={setFilter("organization")}
             counts={organizationCounts}
             renderLabel={(v) => (v === "All" ? t("all") : v)}
           />
           <FilterRow
             label={t("topicsLabel")}
-            options={["All", ...TOPICS]}
-            value={filters.topic}
+            options={TOPICS}
+            selected={filters.topic}
             onChange={setFilter("topic")}
             counts={topicCounts}
             renderLabel={(v) => (v === "All" ? t("all") : tTopics(v))}
           />
           <FilterRow
             label={t("themesLabel")}
-            options={["All", ...THEMES]}
-            value={filters.theme}
+            options={THEMES}
+            selected={filters.theme}
             onChange={setFilter("theme")}
             counts={themeCounts}
             renderLabel={(v) => (v === "All" ? t("all") : tThemes(v))}
@@ -467,30 +468,32 @@ export default function ProjectsPage() {
 
 interface FilterRowProps<T extends string> {
   label: string;
-  options: T[];
-  value: T;
-  onChange: (value: T) => void;
-  counts: Record<T, number>;
-  renderLabel: (value: T) => string;
+  options: readonly T[];
+  selected: readonly T[];
+  onChange: (value: T[]) => void;
+  counts: Record<Filter<T>, number>;
+  renderLabel: (value: Filter<T>) => string;
 }
 
-function FilterRow<T extends string>({ label, options, value, onChange, counts, renderLabel }: FilterRowProps<T>) {
+function FilterRow<T extends string>({ label, options, selected, onChange, counts, renderLabel }: FilterRowProps<T>) {
   return (
     <div role="group" aria-label={label} className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3">
       <span className="shrink-0 sm:w-28 px-1 text-[11px] font-semibold uppercase tracking-wider text-foreground-muted">
         {label}
       </span>
       <div className="flex gap-1.5 overflow-x-auto sm:flex-wrap -mx-1 px-1 pb-1 sm:pb-0 [scrollbar-width:none]">
-        {options.map((option) => {
-          const active = value === option;
+        {(["All", ...options] as const).map((option) => {
+          const active = option === "All" ? selected.length === 0 : selected.includes(option);
           const count = counts[option];
           return (
             <button
               key={option}
               type="button"
               aria-pressed={active}
-              onClick={() => onChange(option)}
-              disabled={!active && count === 0}
+              onClick={() => onChange(
+                option === "All" ? [] : active ? selected.filter((v) => v !== option) : [...selected, option]
+              )}
+              disabled={option !== "All" && !active && count === 0}
               className={`shrink-0 inline-flex items-center gap-2 h-9 pl-3.5 pr-2.5 rounded-xl text-xs font-semibold border transition-all cursor-pointer disabled:cursor-not-allowed disabled:opacity-40 ${
                 active
                   ? "bg-foreground text-background border-foreground"
