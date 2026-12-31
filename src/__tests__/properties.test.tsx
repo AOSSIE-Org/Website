@@ -15,7 +15,7 @@ import Stats from '@/components/Stats';
 import ProjectsPage from '@/app/[locale]/projects/page';
 import { languages } from '@/config/languages';
 import { MESSAGES } from '@/i18n/messages';
-import { getAllProjects } from '@/lib/projectsData';
+import { getAllProjects, getOrganization, ORGANIZATIONS, TOPICS, THEMES, type Project } from '@/lib/projectsData';
 import { getProjectText } from '@/lib/projectTranslations';
 import { messages, renderWithIntl } from './test-utils/render';
 import { router } from './test-utils/next-navigation';
@@ -242,6 +242,66 @@ describe('Projects page search', () => {
         expect(shown).toEqual(expected);
       }),
       { numRuns: 40 },
+    );
+  }, 60_000);
+});
+
+
+describe('Projects page multi-select filters', () => {
+  it('property: chip toggles and row clears agree with an independent selection model', () => {
+    const all = getAllProjects();
+    const t = messages('en').ProjectsPage;
+    const rows = [
+      { label: t.organizationsLabel, options: ORGANIZATIONS, matches: (p: Project, option: string) => getOrganization(p) === option },
+      { label: t.topicsLabel, options: TOPICS, matches: (p: Project, option: string) => p.topics.some((topic) => topic === option) },
+      { label: t.themesLabel, options: THEMES, matches: (p: Project, option: string) => p.themes.some((theme) => theme === option) },
+    ];
+    const actions = rows.flatMap((row, index) =>
+      [t.all, ...row.options].map((option) => ({ index, option })),
+    );
+
+    fc.assert(
+      fc.property(fc.array(fc.constantFrom(...actions), { minLength: 5, maxLength: 12 }), (sequence) => {
+        cleanup();
+        renderWithIntl(<ProjectsPage />);
+        const selected = rows.map(() => new Set<string>());
+        const matches = (p: Project, skip = -1) =>
+          rows.every((row, i) => i === skip || !selected[i].size ||
+            [...selected[i]].some((option) => row.matches(p, option)));
+        const chips = (index: number) =>
+          within(document.querySelector(`[role="group"][aria-label="${rows[index].label}"]`)!).getAllByRole('button');
+        const assertView = () => {
+          expect([...document.querySelectorAll('article h3')].map((h) => h.textContent!).sort())
+            .toEqual(all.filter((p) => matches(p)).map((p) => p.name).sort());
+          rows.forEach((row, i) => {
+            const candidates = all.filter((p) => matches(p, i));
+            const buttons = chips(i);
+            [t.all, ...row.options].forEach((option, j) => {
+              const count = j === 0 ? candidates.length : candidates.filter((p) => row.matches(p, option)).length;
+              const pressed = j === 0 ? selected[i].size === 0 : selected[i].has(option);
+              expect(buttons[j]).toHaveAttribute('aria-pressed', String(pressed));
+              expect(buttons[j].textContent).toBe(`${option}${count}`);
+              expect((buttons[j] as HTMLButtonElement).disabled).toBe(j !== 0 && !pressed && count === 0);
+            });
+          });
+        };
+
+        assertView();
+        for (const { index, option } of sequence) {
+          const row = rows[index];
+          const button = chips(index)[[t.all, ...row.options].indexOf(option)];
+          if (option === t.all) {
+            selected[index].clear();
+          } else if (selected[index].has(option)) {
+            selected[index].delete(option);
+          } else if (all.some((p) => matches(p, index) && row.matches(p, option))) {
+            selected[index].add(option);
+          }
+          fireEvent.click(button);
+          assertView();
+        }
+      }),
+      { numRuns: 20 },
     );
   }, 60_000);
 });
